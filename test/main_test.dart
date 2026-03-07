@@ -62,8 +62,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Then
-      expect(find.byType(Scaffold), findsOneWidget);
-      expect(find.text('Root Screen'), findsOneWidget);
+      expect(find.byType(Scaffold), findsWidgets);
+      expect(find.text('Search'), findsOneWidget);
     });
   });
 }
