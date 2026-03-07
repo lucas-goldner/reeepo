@@ -1,0 +1,59 @@
+{
+  "fill" : {
+    "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "hidden" : false,
+          "image-name" : "Devlogo.png",
+          "name" : "Devlogo",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.931854952192036,
+              78.48424765772688
+            ]
+          }
+        },
+        {
+          "image-name" : "image.png",
+          "name" : "image",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              18.1377311238398,
+              43.95973806961085
+            ]
+          }
+        },
+        {
+          "image-name" : "Flow_Wallpaper_Mac.heic",
+          "name" : "Flow_Wallpaper_Mac",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -1216.285164927799,
+              831.6769038198432
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
