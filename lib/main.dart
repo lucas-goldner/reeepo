@@ -1,54 +1,66 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/core/flavors.dart';
+import 'package:reeepo/core/screen/root_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   Flavor.setEnvironment(appFlavor ?? Configs.dev.flavor);
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsBinding.instance.deferFirstFrame();
+  runApp(const ProviderScope(child: ReeepoApp()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ReeepoApp extends ConsumerStatefulWidget {
+  const ReeepoApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
+  ConsumerState<ReeepoApp> createState() => _ReeepoAppState();
+}
+
+class _ReeepoAppState extends ConsumerState<ReeepoApp> {
+  Future<SharedPreferences>? _appLoader;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _appLoader ??= _loadApp(ref);
   }
-}
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
+  Future<SharedPreferences> _loadApp(WidgetRef ref) async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences;
+  }
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
+  Widget build(BuildContext context) => FutureBuilder<SharedPreferences>(
+    future: _appLoader,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState == ConnectionState.done) {
+        if (!WidgetsBinding.instance.firstFrameRasterized) {
+          WidgetsBinding.instance.allowFirstFrame();
+        }
 
-class _MyHomePageState extends State<MyHomePage> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            const Text('Current environment:'),
-            Text(
-              Flavor.getCurrentEnvironment,
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+        return ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(snapshot.requireData),
           ],
-        ),
-      ),
-    );
-  }
+          child: MaterialApp(
+            restorationScopeId: 'japanana',
+            debugShowCheckedModeBanner:
+                Flavor.getCurrentEnvironment == Configs.dev.flavor,
+            title: 'Reeepo',
+            theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            ),
+            home: const RootScreen(),
+          ),
+        );
+      }
+
+      return const SizedBox.shrink();
+    },
+  );
 }
