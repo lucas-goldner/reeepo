@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:reeepo/features/search/screens/search_screen.dart';
+
+import 'widget_test_helper.dart';
+
+void main() {
+  group('SearchScreen Widget Tests', () {
+    testWidgets('SearchScreen renders without errors', (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(find.byType(SearchScreen), findsOneWidget);
+      scrollController.dispose();
+    });
+
+    testWidgets('SearchScreen displays Scaffold', (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(find.byType(Scaffold), findsOneWidget);
+      scrollController.dispose();
+    });
+
+    testWidgets('SearchScreen displays search icon', (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(find.byIcon(Icons.search), findsOneWidget);
+      scrollController.dispose();
+    });
+
+    testWidgets('SearchScreen displays correct title text',
+        (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(find.text('Search repositories'), findsOneWidget);
+      scrollController.dispose();
+    });
+
+    testWidgets('SearchScreen displays SliverAppBar',
+        (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(find.byType(SliverAppBar), findsOneWidget);
+      scrollController.dispose();
+    });
+
+    testWidgets('SearchScreen displays CustomScrollView',
+        (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(find.byType(CustomScrollView), findsOneWidget);
+      scrollController.dispose();
+    });
+
+    testWidgets('SearchScreen uses provided scroll controller',
+        (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(scrollController.hasClients, isTrue);
+      scrollController.dispose();
+    });
+
+    testWidgets('SearchScreen centers content vertically',
+        (WidgetTester tester) async {
+      // Given
+      final scrollController = ScrollController();
+
+      // When
+      await tester.pumpWidget(
+        WidgetTestHelper.buildTestApp(
+          child: MaterialApp(
+            home: SearchScreen(scrollController: scrollController),
+          ),
+        ),
+      );
+
+      // Then
+      expect(find.byType(Column), findsOneWidget);
+      final columnFinder = find.byType(Column);
+      final column = tester.widget<Column>(columnFinder);
+      expect(column.mainAxisAlignment, MainAxisAlignment.center);
+      scrollController.dispose();
+    });
+  });
+}
