@@ -1,16 +1,17 @@
 # reeepo
 
-A new Flutter project.
+Sample flutter app for fetching repository data from Github.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+For dev environment
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+$ flutter run --flavor dev
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+For prod environment
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+$ flutter run --flavor prod
+```
