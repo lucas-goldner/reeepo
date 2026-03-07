@@ -10,9 +10,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:reeepo/main.dart';
 
 void main() {
-  testWidgets('Display current environment flavor', (WidgetTester tester) async {
+  testWidgets('Display current environment flavor', (
+    WidgetTester tester,
+  ) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const ReeepoApp());
 
     // Verify that the app displays the environment label.
     expect(find.text('Current environment:'), findsOneWidget);
