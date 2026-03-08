@@ -85,7 +85,7 @@ void main() {
 
       // Then
       expect(
-        find.byLocalizedText((context) => context.l10n.searchRepositories),
+        find.byLocalizedText((context) => context.l10n.searchHint),
         findsOneWidget,
       );
       scrollController.dispose();
