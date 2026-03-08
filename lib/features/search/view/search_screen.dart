@@ -64,7 +64,10 @@ class SearchScreen extends HookConsumerWidget {
             (_, false) => SearchRepositoriesList(
               repositories: repositories,
               onRepositoryTap: (repo) {
-                Navigator.of(context).pushNamed(RepoDetailScreen.routeName);
+                Navigator.of(context).pushNamed(
+                  RepoDetailScreen.routeName,
+                  arguments: repo.id.value,
+                );
               },
             ),
           },

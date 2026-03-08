@@ -37,7 +37,10 @@ class _RootScreenState extends State<RootScreen> {
   Widget _buildTabNavigator(int index) {
     switch (index) {
       case 0:
-        return SearchNavigator(scrollController: _searchScrollController);
+        return SearchNavigator(
+          scrollController: _searchScrollController,
+          navigatorKey: _bottomBarController.navigatorKey(BottomTab.search)!,
+        );
       case 1:
         return FavoritesNavigator(scrollController: _favoritesScrollController);
       default:
@@ -48,7 +51,10 @@ class _RootScreenState extends State<RootScreen> {
   void _resetTabToRoot(int tabIndex) {
     switch (tabIndex) {
       case 0:
-        // Search tab - scroll to top
+        // Search tab - pop to root and scroll to top
+        SearchNavigator.popToRoot(
+          _bottomBarController.navigatorKey(BottomTab.search),
+        );
         if (_searchScrollController.hasClients &&
             _searchScrollController.offset > 0) {
           _searchScrollController.animateTo(
