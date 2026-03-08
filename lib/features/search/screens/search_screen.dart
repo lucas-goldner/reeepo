@@ -27,6 +27,25 @@ class SearchScreen extends StatelessWidget {
               centerTitle: false,
             ),
           ),
+          SliverFillRemaining(
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.search,
+                    size: Sizes.size64,
+                    color: Colors.grey[400],
+                  ),
+                  Spacings.vBox16,
+                  Text(
+                    'Search repositories',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
