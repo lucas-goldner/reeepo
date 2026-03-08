@@ -1,41 +1,51 @@
 import 'package:flutter/material.dart';
-import 'package:reeepo/core/widgets/dimensions.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class FavoritesScreen extends StatelessWidget {
+import 'package:reeepo/core/model/repository.dart';
+import 'package:reeepo/core/store/favorites_store.dart';
+import 'package:reeepo/core/widgets/gradient_box.dart';
+import 'package:reeepo/features/favorites/widgets/favorites_empty.dart';
+import 'package:reeepo/features/favorites/widgets/favorites_list.dart';
+import 'package:reeepo/features/repo_detail/view/repo_detail_screen.dart';
+
+class FavoritesScreen extends HookConsumerWidget {
   const FavoritesScreen({required this.scrollController, super.key});
 
   final ScrollController scrollController;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: CustomScrollView(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final favorites = ref.watch(favoritesStoreProvider).values.toList();
+
+    return GradientBox(
+      child: CustomScrollView(
         controller: scrollController,
         slivers: [
           const SliverAppBar(
             title: Text('Favorites'),
             floating: true,
             snap: true,
+            backgroundColor: Colors.transparent,
           ),
-          SliverFillRemaining(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.favorite,
-                    size: Sizes.size64,
-                    color: Colors.grey[400],
-                  ),
-                  Spacings.vBox16,
-                  Text(
-                    'No favorites yet',
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                ],
-              ),
+          switch (favorites.isEmpty) {
+            true => const SliverFillRemaining(
+              child: FavoritesEmpty(),
             ),
-          ),
+            false => FavoritesList(
+              favorites: favorites,
+              onRepositoryTap: (repoDetail) {
+                Navigator.of(context).pushNamed(
+                  RepoDetailScreen.routeName,
+                  arguments: repoDetail.id.value,
+                );
+              },
+              onFavoriteTap: (repoDetail) {
+                ref.read(favoritesStoreProvider.notifier).delete(
+                  RepositoryId(repoDetail.id.value),
+                );
+              },
+            ),
+          },
         ],
       ),
     );
