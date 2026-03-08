@@ -1,132 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import 'package:reeepo/core/extensions/ctx_ex.dart';
-import 'package:reeepo/core/model/repository.dart';
+import 'package:reeepo/core/store/repositories_store.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
+import 'package:reeepo/features/search/hooks/use_debouncer.dart';
+import 'package:reeepo/features/search/providers/search_view_model.dart';
 import 'package:reeepo/features/search/widgets/search_bar.dart';
 import 'package:reeepo/features/search/widgets/search_repositories_empty.dart';
 import 'package:reeepo/features/search/widgets/search_repositories_list.dart';
 import 'package:reeepo/features/search/widgets/search_repositories_shimmer.dart';
 
-class SearchScreen extends StatelessWidget {
+class SearchScreen extends HookConsumerWidget {
   const SearchScreen({required this.scrollController, super.key});
 
   final ScrollController scrollController;
 
   @override
-  Widget build(BuildContext context) {
-    // TODO(lucas-goldner): Mock data for testing
-    const isLoading = false;
-    final repositories = [
-      Repository(
-        id: RepositoryId('1'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('2'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('3'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('4'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('5'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('6'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('7'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('8'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('9'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('10'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('11'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('12'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('13'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('14'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('15'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('16'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('17'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-      Repository(
-        id: RepositoryId('18'),
-        name: 'Name',
-        description: 'Description',
-        thumbnailUrl: 'ThumbnailUrl',
-      ),
-    ];
+  Widget build(BuildContext context, WidgetRef ref) {
+    final searchPhase = ref.watch(searchViewModelProvider);
+    final searchViewmodel = ref.read(searchViewModelProvider.notifier);
+
+    final repositories = ref.watch(repositoriesStoreProvider).values.toList();
+
+    final debouncer = useDebouncer<String>(
+      duration: const Duration(milliseconds: 500),
+      callback: (query) {
+        if (query.isNotEmpty) {
+          searchViewmodel.search(query: query);
+        }
+      },
+    );
 
     return GradientBox(
       child: CustomScrollView(
@@ -139,20 +44,23 @@ class SearchScreen extends StatelessWidget {
             collapsedHeight: 60,
             backgroundColor: Colors.transparent,
             flexibleSpace: FlexibleSpaceBar(
-              titlePadding:
-                  const EdgeInsets.symmetric(horizontal: Sizes.size16),
-              title: Searchbar(hintText: context.l10n.searchHint),
+              titlePadding: const EdgeInsets.symmetric(
+                horizontal: Sizes.size16,
+              ),
+              title: Searchbar(
+                hintText: context.l10n.searchHint,
+                onChanged: debouncer.call,
+              ),
               centerTitle: false,
             ),
           ),
 
-          switch ((isLoading, repositories.isEmpty)) {
+          switch ((searchPhase.isFetching, repositories.isEmpty)) {
             (true, _) => const SearchRepositoriesShimmer(),
             (_, true) => const SliverFillRemaining(
               child: SearchRepositoriesEmpty(),
             ),
-            (_, false) =>
-              SearchRepositoriesList(repositories: repositories),
+            (_, false) => SearchRepositoriesList(repositories: repositories),
           },
         ],
       ),
