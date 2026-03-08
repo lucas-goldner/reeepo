@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:reeepo/features/search/screens/search_screen.dart';
 
 class SearchNavigator extends StatelessWidget {
-  final ScrollController scrollController;
-
   const SearchNavigator({required this.scrollController, super.key});
+
+  final ScrollController scrollController;
 
   @override
   Widget build(BuildContext context) {

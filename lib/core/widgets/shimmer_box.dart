@@ -2,11 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 
 class ShimmerBox extends StatefulWidget {
-  final double width;
-  final double height;
-  final double borderRadius;
-  final Animation<double>? externalAnimation;
-
   const ShimmerBox({
     this.width = double.infinity,
     this.height = 16,
@@ -14,6 +9,11 @@ class ShimmerBox extends StatefulWidget {
     this.externalAnimation,
     super.key,
   });
+
+  final double width;
+  final double height;
+  final double borderRadius;
+  final Animation<double>? externalAnimation;
 
   @override
   State<ShimmerBox> createState() => _ShimmerBoxState();
@@ -32,7 +32,7 @@ class _ShimmerBoxState extends State<ShimmerBox>
         duration: const Duration(milliseconds: 1500),
         vsync: this,
       )..repeat(reverse: true);
-      _animation = Tween<double>(begin: 0.0, end: 1.0).animate(_controller);
+      _animation = Tween<double>(begin: 0, end: 1).animate(_controller);
     }
   }
 
@@ -82,8 +82,6 @@ class _ShimmerBox extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius),
         gradient: LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
           colors: [
             context.colorScheme.onSurface.withValues(alpha: 0.08),
             context.colorScheme.onSurface.withValues(alpha: 0.15),

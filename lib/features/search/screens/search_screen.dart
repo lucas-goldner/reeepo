@@ -9,14 +9,14 @@ import 'package:reeepo/features/search/widgets/search_repositories_list.dart';
 import 'package:reeepo/features/search/widgets/search_repositories_shimmer.dart';
 
 class SearchScreen extends StatelessWidget {
-  final ScrollController scrollController;
-
   const SearchScreen({required this.scrollController, super.key});
+
+  final ScrollController scrollController;
 
   @override
   Widget build(BuildContext context) {
     // TODO(lucas-goldner): Mock data for testing
-    final isLoading = false;
+    const isLoading = false;
     final repositories = [
       Repository(
         id: RepositoryId('1'),
@@ -139,16 +139,20 @@ class SearchScreen extends StatelessWidget {
             collapsedHeight: 60,
             backgroundColor: Colors.transparent,
             flexibleSpace: FlexibleSpaceBar(
-              titlePadding: EdgeInsets.symmetric(horizontal: Sizes.size16),
+              titlePadding:
+                  const EdgeInsets.symmetric(horizontal: Sizes.size16),
               title: Searchbar(hintText: context.l10n.searchHint),
               centerTitle: false,
             ),
           ),
 
           switch ((isLoading, repositories.isEmpty)) {
-            (true, _) => SearchRepositoriesShimmer(),
-            (_, true) => SliverFillRemaining(child: SearchRepositoriesEmpty()),
-            (_, false) => SearchRepositoriesList(repositories: repositories),
+            (true, _) => const SearchRepositoriesShimmer(),
+            (_, true) => const SliverFillRemaining(
+              child: SearchRepositoriesEmpty(),
+            ),
+            (_, false) =>
+              SearchRepositoriesList(repositories: repositories),
           },
         ],
       ),

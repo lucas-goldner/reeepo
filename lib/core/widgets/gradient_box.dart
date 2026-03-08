@@ -2,13 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 
 class GradientBox extends StatelessWidget {
-  final Widget? child;
-  final EdgeInsetsGeometry padding;
-  final EdgeInsetsGeometry margin;
-  final BorderRadiusGeometry borderRadius;
-  final double? height;
-  final double? width;
-
   const GradientBox({
     super.key,
     this.child,
@@ -18,6 +11,13 @@ class GradientBox extends StatelessWidget {
     this.height = double.infinity,
     this.width = double.infinity,
   });
+
+  final Widget? child;
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry margin;
+  final BorderRadiusGeometry borderRadius;
+  final double? height;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {

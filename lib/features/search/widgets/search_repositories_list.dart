@@ -3,14 +3,14 @@ import 'package:reeepo/core/model/repository.dart';
 import 'package:reeepo/features/search/widgets/search_list_tile.dart';
 
 class SearchRepositoriesList extends StatelessWidget {
-  final List<Repository> repositories;
-  final void Function(Repository)? onRepositoryTap;
-
   const SearchRepositoriesList({
     required this.repositories,
     this.onRepositoryTap,
     super.key,
   });
+
+  final List<Repository> repositories;
+  final void Function(Repository)? onRepositoryTap;
 
   @override
   Widget build(BuildContext context) {

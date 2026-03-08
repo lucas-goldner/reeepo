@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 
 class AppGradients {
   static LinearGradient get primaryGradient {
-    return LinearGradient(
+    return const LinearGradient(
       begin: Alignment.topLeft,
-      end: Alignment.centerRight,
-      colors: [
+      colors: <Color>[
         Color(0xFF8fd4d6),
         Color(0xFF9bd5d4),
         Color(0xFFa8d8d4),
@@ -20,8 +19,8 @@ class AppGradients {
         Color(0xFFf1c3bc),
         Color(0xFFf2b8ae),
       ],
-      stops: [
-        0.0,
+      stops: <double>[
+        0,
         0.08,
         0.16,
         0.25,
@@ -33,16 +32,15 @@ class AppGradients {
         0.85,
         0.88,
         0.91,
-        1.0,
+        1,
       ],
     );
   }
 
   static LinearGradient get darkPrimaryGradient {
-    return LinearGradient(
+    return const LinearGradient(
       begin: Alignment.topLeft,
-      end: Alignment.centerRight,
-      colors: [
+      colors: <Color>[
         Color(0xFF1a1a1a),
         Color(0xFF1d1d1d),
         Color(0xFF202020),
@@ -53,7 +51,7 @@ class AppGradients {
         Color(0xFF2f2f2f),
         Color(0xFF323232),
       ],
-      stops: [0.0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 1.0],
+      stops: <double>[0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 1],
     );
   }
 }

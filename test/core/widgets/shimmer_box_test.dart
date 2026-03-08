@@ -9,7 +9,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(),
           ),
@@ -26,7 +26,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(
               width: 100,
@@ -45,7 +45,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(
               borderRadius: 8,
@@ -63,7 +63,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(),
           ),
@@ -86,7 +86,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(),
           ),
@@ -95,7 +95,7 @@ void main() {
 
       // Pump well past the animation duration to verify it repeats
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(),
           ),
@@ -116,7 +116,7 @@ void main() {
         vsync: const TestVSync(),
       );
       final animation =
-          Tween<double>(begin: 0.0, end: 1.0).animate(animationController);
+          Tween<double>(begin: 0, end: 1).animate(animationController);
 
       // When
       await tester.pumpWidget(
@@ -141,11 +141,11 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: Column(
               children: [
-                ShimmerBox(height: 16),
+                ShimmerBox(),
                 ShimmerBox(height: 12),
                 ShimmerBox(width: 200, height: 12),
               ],
@@ -163,7 +163,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(
               width: 100,
@@ -183,7 +183,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(),
           ),
@@ -205,7 +205,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ShimmerBox(height: 50),
           ),

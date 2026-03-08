@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 
 class FavoritesScreen extends StatelessWidget {
-  final ScrollController scrollController;
-
   const FavoritesScreen({required this.scrollController, super.key});
+
+  final ScrollController scrollController;
 
   @override
   Widget build(BuildContext context) {
@@ -12,8 +12,8 @@ class FavoritesScreen extends StatelessWidget {
       body: CustomScrollView(
         controller: scrollController,
         slivers: [
-          SliverAppBar(
-            title: const Text('Favorites'),
+          const SliverAppBar(
+            title: Text('Favorites'),
             floating: true,
             snap: true,
           ),
@@ -22,7 +22,11 @@ class FavoritesScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.favorite, size: Sizes.size64, color: Colors.grey[400]),
+                  Icon(
+                    Icons.favorite,
+                    size: Sizes.size64,
+                    color: Colors.grey[400],
+                  ),
                   Spacings.vBox16,
                   Text(
                     'No favorites yet',

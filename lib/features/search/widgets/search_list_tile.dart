@@ -5,7 +5,6 @@ import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/shimmer_box.dart';
 
 sealed class SearchListTile extends StatelessWidget {
-  const SearchListTile._({required super.key});
 
   factory SearchListTile({
     required Repository repository,
@@ -13,23 +12,24 @@ sealed class SearchListTile extends StatelessWidget {
   }) {
     return _SearchListTileDefault(repository: repository, onTap: onTap);
   }
+  const SearchListTile._({required super.key});
 
   factory SearchListTile.shimmer() {
-    return _SearchListTileShimmer();
+    return const _SearchListTileShimmer();
   }
 }
 
 class _SearchListTileDefault extends SearchListTile {
-  final Repository repository;
-  final VoidCallback? onTap;
-
   const _SearchListTileDefault({required this.repository, this.onTap})
     : super._(key: null);
+
+  final Repository repository;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: Sizes.size16,
         vertical: Sizes.size8,
       ),
@@ -45,14 +45,13 @@ class _SearchListTileDefault extends SearchListTile {
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.08),
-                  offset: Offset(Sizes.size0, Sizes.size2),
+                  offset: const Offset(Sizes.size0, Sizes.size2),
                   blurRadius: Sizes.size8,
-                  spreadRadius: Sizes.size0,
                 ),
               ],
             ),
             child: Padding(
-              padding: EdgeInsets.all(Sizes.size12),
+              padding: const EdgeInsets.all(Sizes.size12),
               child: Row(
                 children: [
                   // Image with rounded border
@@ -125,7 +124,7 @@ class _SearchListTileShimmer extends SearchListTile {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: Sizes.size16,
         vertical: Sizes.size8,
       ),
@@ -136,13 +135,12 @@ class _SearchListTileShimmer extends SearchListTile {
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.08),
-              offset: Offset(Sizes.size0, Sizes.size2),
+              offset: const Offset(Sizes.size0, Sizes.size2),
               blurRadius: Sizes.size8,
-              spreadRadius: Sizes.size0,
             ),
           ],
         ),
-        child: Padding(
+        child: const Padding(
           padding: EdgeInsets.all(Sizes.size12),
           child: Row(
             children: [
@@ -159,16 +157,15 @@ class _SearchListTileShimmer extends SearchListTile {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Title shimmer
-                    ShimmerBox(height: Sizes.size16, borderRadius: Sizes.size4),
+                    ShimmerBox(),
                     Spacings.vBox8,
                     // Description shimmer line 1
-                    ShimmerBox(height: Sizes.size12, borderRadius: Sizes.size4),
+                    ShimmerBox(height: Sizes.size12),
                     Spacings.vBox4,
                     // Description shimmer line 2
                     ShimmerBox(
                       width: Sizes.size200,
                       height: Sizes.size12,
-                      borderRadius: Sizes.size4,
                     ),
                   ],
                 ),

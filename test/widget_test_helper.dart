@@ -23,7 +23,7 @@ class WidgetTestHelper {
           ? [sharedPreferencesProvider.overrideWithValue(prefs)]
           : [],
       child: MaterialApp(
-        localizationsDelegates: [
+        localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
