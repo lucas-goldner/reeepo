@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
+import 'package:reeepo/core/widgets/shimmer_box.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
 import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
+
+part 'repo_detail_screen.shimmer.dart';
 
 class RepoDetailScreen extends StatelessWidget {
   const RepoDetailScreen({required this.repoDetail, super.key});
@@ -15,6 +18,7 @@ class RepoDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const loading = false;
     // Mock data for demo purposes
     final mockRepoDetail = RepoDetail(
       id: RepoDetailId('1'),
@@ -67,14 +71,20 @@ class RepoDetailScreen extends StatelessWidget {
                   Spacings.hBox16,
                   // Full Name
                   Expanded(
-                    child: Text(
-                      detail.fullName ?? 'Repository',
-                      style: context.textTheme.titleMedium.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    child: loading
+                        // ignore: dead_code
+                        ? const ShimmerBox(
+                            height: Sizes.size20,
+                            borderRadius: Sizes.size8,
+                          )
+                        : Text(
+                            detail.fullName ?? 'Repository',
+                            style: context.textTheme.titleMedium.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                   ),
                 ],
               ),
@@ -89,144 +99,154 @@ class RepoDetailScreen extends StatelessWidget {
                   horizontal: Sizes.size16,
                   vertical: Sizes.size24,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Repository icon and info
-                    Container(
-                      width: Sizes.size80,
-                      height: Sizes.size80,
-                      decoration: BoxDecoration(
-                        color: context.colorScheme.primary,
-                        borderRadius: BorderRadius.circular(Sizes.size16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
-                            offset: const Offset(Sizes.size0, Sizes.size4),
-                            blurRadius: Sizes.size12,
+                child: loading
+                    // ignore: dead_code
+                    ? const _RepoDetailShimmer()
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Repository icon and info
+                          Container(
+                            width: Sizes.size80,
+                            height: Sizes.size80,
+                            decoration: BoxDecoration(
+                              color: context.colorScheme.primary,
+                              borderRadius: BorderRadius.circular(Sizes.size16),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.1),
+                                  offset: const Offset(
+                                    Sizes.size0,
+                                    Sizes.size4,
+                                  ),
+                                  blurRadius: Sizes.size12,
+                                ),
+                              ],
+                            ),
+                            child: const Icon(
+                              Icons.folder,
+                              size: Sizes.size40,
+                              color: Colors.white,
+                            ),
                           ),
+                          Spacings.vBox16,
+                          // Repository name
+                          Text(
+                            'Flutter',
+                            style: context.textTheme.headlineMedium.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Spacings.vBox4,
+                          // Owner
+                          Text(
+                            detail.ownerName ?? 'Unknown Owner',
+                            style: context.textTheme.bodyMedium.copyWith(
+                              color: context.colorScheme.secondary,
+                            ),
+                          ),
+                          Spacings.vBox32,
+
+                          // Description Section
+                          Text(
+                            'About',
+                            style: context.textTheme.titleLarge.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Spacings.vBox12,
+                          Container(
+                            padding: const EdgeInsets.all(Sizes.size16),
+                            decoration: BoxDecoration(
+                              color: context.colorScheme.surface,
+                              borderRadius: BorderRadius.circular(Sizes.size12),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.08),
+                                  offset: const Offset(
+                                    Sizes.size0,
+                                    Sizes.size2,
+                                  ),
+                                  blurRadius: Sizes.size8,
+                                ),
+                              ],
+                            ),
+                            child: Text(
+                              detail.description ?? 'No description available',
+                              style: context.textTheme.bodyMedium,
+                            ),
+                          ),
+                          Spacings.vBox32,
+
+                          // Stats Section
+                          Text(
+                            'Repository Stats',
+                            style: context.textTheme.titleLarge.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Spacings.vBox12,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: StatCard(
+                                  icon: Icons.star,
+                                  label: 'Stars',
+                                  value: (detail.starsCount ?? 0).formatted,
+                                  color: Colors.amber,
+                                ),
+                              ),
+                              Spacings.hBox12,
+                              Expanded(
+                                child: StatCard(
+                                  icon: Icons.call_split,
+                                  label: 'Forks',
+                                  value: (detail.forksCount ?? 0).formatted,
+                                  color: Colors.blue,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Spacings.vBox12,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: StatCard(
+                                  icon: Icons.people,
+                                  label: 'Subscribers',
+                                  value:
+                                      (detail.subscribersCount ?? 0).formatted,
+                                  color: Colors.green,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Spacings.vBox32,
+
+                          // Language & License Section
+                          Text(
+                            'Details',
+                            style: context.textTheme.titleLarge.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Spacings.vBox12,
+                          DetailItem(
+                            icon: Icons.code,
+                            label: 'Language',
+                            value: detail.language ?? 'Not specified',
+                          ),
+                          Spacings.vBox16,
+                          DetailItem(
+                            icon: Icons.description,
+                            label: 'License',
+                            value: detail.licenseName ?? 'Not specified',
+                          ),
+                          Spacings.vBox40,
                         ],
                       ),
-                      child: const Icon(
-                        Icons.folder,
-                        size: Sizes.size40,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Spacings.vBox16,
-                    // Repository name
-                    Text(
-                      'Flutter',
-                      style: context.textTheme.headlineMedium.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Spacings.vBox4,
-                    // Owner
-                    Text(
-                      detail.ownerName ?? 'Unknown Owner',
-                      style: context.textTheme.bodyMedium.copyWith(
-                        color: context.colorScheme.secondary,
-                      ),
-                    ),
-                    Spacings.vBox32,
-
-                    // Description Section
-                    Text(
-                      'About',
-                      style: context.textTheme.titleLarge.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Spacings.vBox12,
-                    Container(
-                      padding: const EdgeInsets.all(Sizes.size16),
-                      decoration: BoxDecoration(
-                        color: context.colorScheme.surface,
-                        borderRadius: BorderRadius.circular(Sizes.size12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.08),
-                            offset: const Offset(Sizes.size0, Sizes.size2),
-                            blurRadius: Sizes.size8,
-                          ),
-                        ],
-                      ),
-                      child: Text(
-                        detail.description ?? 'No description available',
-                        style: context.textTheme.bodyMedium,
-                      ),
-                    ),
-                    Spacings.vBox32,
-
-                    // Stats Section
-                    Text(
-                      'Repository Stats',
-                      style: context.textTheme.titleLarge.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Spacings.vBox12,
-                    Row(
-                      children: [
-                        Expanded(
-                          child: StatCard(
-                            icon: Icons.star,
-                            label: 'Stars',
-                            value: (detail.starsCount ?? 0).formatted,
-                            color: Colors.amber,
-                          ),
-                        ),
-                        Spacings.hBox12,
-                        Expanded(
-                          child: StatCard(
-                            icon: Icons.call_split,
-                            label: 'Forks',
-                            value: (detail.forksCount ?? 0).formatted,
-                            color: Colors.blue,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Spacings.vBox12,
-                    Row(
-                      children: [
-                        Expanded(
-                          child: StatCard(
-                            icon: Icons.people,
-                            label: 'Subscribers',
-                            value: (detail.subscribersCount ?? 0).formatted,
-                            color: Colors.green,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Spacings.vBox32,
-
-                    // Language & License Section
-                    Text(
-                      'Details',
-                      style: context.textTheme.titleLarge.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Spacings.vBox12,
-                    DetailItem(
-                      icon: Icons.code,
-                      label: 'Language',
-                      value: detail.language ?? 'Not specified',
-                    ),
-                    Spacings.vBox16,
-                    DetailItem(
-                      icon: Icons.description,
-                      label: 'License',
-                      value: detail.licenseName ?? 'Not specified',
-                    ),
-                    Spacings.vBox40,
-                  ],
-                ),
               ),
             ),
           ),
