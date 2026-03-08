@@ -103,7 +103,10 @@ void main() {
       );
 
       // Then
-      expect(find.text('A detailed description of the repository'), findsOneWidget);
+      expect(
+        find.text('A detailed description of the repository'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('Default SearchListTile handles null description', (
@@ -113,7 +116,6 @@ void main() {
       final repository = Repository(
         id: RepositoryId('1'),
         name: 'Repo',
-        description: null,
       );
 
       // When
@@ -194,7 +196,6 @@ void main() {
       final repository = Repository(
         id: RepositoryId('1'),
         name: 'Repo',
-        thumbnailUrl: null,
       );
 
       // When
@@ -308,8 +309,8 @@ void main() {
       final repository = Repository(
         id: RepositoryId('1'),
         name: 'Repo',
-        description:
-            'This is a very long description that should wrap to multiple lines',
+        description: 'This is a very long description that should wrap'
+            ' to multiple lines',
       );
 
       // When

@@ -16,7 +16,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
+          child: const MaterialApp(
             home: Scaffold(
               body: CustomScrollView(
                 slivers: [
@@ -211,7 +211,6 @@ void main() {
                 slivers: [
                   SearchRepositoriesList(
                     repositories: repositories,
-                    onRepositoryTap: null,
                   ),
                 ],
               ),

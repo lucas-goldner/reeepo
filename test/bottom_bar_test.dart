@@ -6,7 +6,8 @@ import 'widget_test_helper.dart';
 
 void main() {
   group('BottomBar Widget Tests', () {
-    testWidgets('BottomBar renders without errors', (WidgetTester tester) async {
+    testWidgets('BottomBar renders without errors',
+        (WidgetTester tester) async {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
@@ -49,7 +50,7 @@ void main() {
     testWidgets('BottomBar calls onTap when tab is tapped',
         (WidgetTester tester) async {
       // Given
-      int tappedIndex = -1;
+      var tappedIndex = -1;
 
       // When
       await tester.pumpWidget(
@@ -75,7 +76,8 @@ void main() {
       expect(tappedIndex, 1);
     });
 
-    testWidgets('BottomBar animates on tab change', (WidgetTester tester) async {
+    testWidgets('BottomBar animates on tab change',
+        (WidgetTester tester) async {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
@@ -143,9 +145,7 @@ void main() {
             home: Scaffold(
               bottomNavigationBar: BottomBar(
                 currentIndex: 0,
-                onTap: (index) {
-                  tapHistory.add(index);
-                },
+                onTap: tapHistory.add,
               ),
             ),
           ),

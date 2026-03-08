@@ -55,7 +55,7 @@ class _ReeepoAppState extends ConsumerState<ReeepoApp> {
             debugShowCheckedModeBanner:
                 Flavor.getCurrentEnvironment == Configs.dev.flavor,
             title: 'Reeepo',
-            localizationsDelegates: [
+            localizationsDelegates: const [
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,

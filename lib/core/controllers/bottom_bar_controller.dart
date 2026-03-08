@@ -4,8 +4,9 @@ enum BottomTab {
   search(0),
   favorites(1);
 
-  final int tabIndex;
   const BottomTab(this.tabIndex);
+
+  final int tabIndex;
 
   static BottomTab fromIndex(int index) {
     return BottomTab.values.firstWhere((tab) => tab.tabIndex == index);
@@ -13,6 +14,13 @@ enum BottomTab {
 }
 
 class BottomBarController extends ChangeNotifier {
+  BottomBarController() {
+    // Initialize navigator keys for each tab
+    for (final tab in BottomTab.values) {
+      _navigatorKeys[tab] = GlobalKey<NavigatorState>();
+    }
+  }
+
   int _currentIndex = 0;
   final Map<BottomTab, GlobalKey<NavigatorState>> _navigatorKeys = {};
   Map<String, dynamic>? _navigationArgs;
@@ -20,13 +28,6 @@ class BottomBarController extends ChangeNotifier {
   int get currentIndex => _currentIndex;
   BottomTab get currentTab => BottomTab.fromIndex(_currentIndex);
   Map<String, dynamic>? get navigationArgs => _navigationArgs;
-
-  BottomBarController() {
-    // Initialize navigator keys for each tab
-    for (final tab in BottomTab.values) {
-      _navigatorKeys[tab] = GlobalKey<NavigatorState>();
-    }
-  }
 
   GlobalKey<NavigatorState>? navigatorKey(BottomTab tab) => _navigatorKeys[tab];
 
@@ -58,7 +59,7 @@ class BottomBarController extends ChangeNotifier {
     if (page != null) {
       Future.delayed(const Duration(milliseconds: 100), () {
         _navigatorKeys[tab]?.currentState?.push(
-          MaterialPageRoute(builder: (_) => page),
+          MaterialPageRoute<Widget>(builder: (_) => page),
         );
       });
     }

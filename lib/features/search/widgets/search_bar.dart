@@ -3,16 +3,15 @@ import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 
 class Searchbar extends StatefulWidget {
-  final String hintText;
-  final ValueChanged<String>? onChanged;
-  final TextEditingController? controller;
-
   const Searchbar({
-    super.key,
-    required this.hintText,
+    required this.hintText, super.key,
     this.onChanged,
     this.controller,
   });
+
+  final String hintText;
+  final ValueChanged<String>? onChanged;
+  final TextEditingController? controller;
 
   @override
   State<Searchbar> createState() => _SearchbarState();
@@ -59,9 +58,8 @@ class _SearchbarState extends State<Searchbar> {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
-            offset: Offset(Sizes.size0, Sizes.size4),
+            offset: const Offset(Sizes.size0, Sizes.size4),
             blurRadius: Sizes.size32,
-            spreadRadius: Sizes.size0,
           ),
         ],
       ),
@@ -96,7 +94,7 @@ class _SearchbarState extends State<Searchbar> {
             GestureDetector(
               onTap: _clearText,
               child: Padding(
-                padding: EdgeInsets.only(right: Sizes.size16),
+                padding: const EdgeInsets.only(right: Sizes.size16),
                 child: Icon(
                   Icons.close,
                   color: context.colorScheme.secondary,

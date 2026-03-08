@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'app_gradients.dart';
+import 'package:reeepo/core/theme/app_gradients.dart';
 
 class AppTheme {
   static const Color _primaryColor = Color(0xFFf28550);
@@ -9,7 +9,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      colorScheme: ColorScheme.light(primary: _primaryColor),
+      colorScheme: const ColorScheme.light(primary: _primaryColor),
       extensions: [GradientThemeExtension(AppGradients.primaryGradient)],
     );
   }
@@ -18,16 +18,16 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      colorScheme: ColorScheme.dark(primary: _primaryColor),
+      colorScheme: const ColorScheme.dark(primary: _primaryColor),
       extensions: [GradientThemeExtension(AppGradients.darkPrimaryGradient)],
     );
   }
 }
 
 class GradientThemeExtension extends ThemeExtension<GradientThemeExtension> {
-  final LinearGradient primaryGradient;
-
   GradientThemeExtension(this.primaryGradient);
+
+  final LinearGradient primaryGradient;
 
   @override
   ThemeExtension<GradientThemeExtension> copyWith({
@@ -60,6 +60,7 @@ extension AppGradientExtension on ThemeData {
 class TextThemeWrapper with Diagnosticable {
   const TextThemeWrapper.wrap(this.rawValue);
 
+  /// The raw text theme value.
   final TextTheme rawValue;
 
   /// Largest of the display styles.

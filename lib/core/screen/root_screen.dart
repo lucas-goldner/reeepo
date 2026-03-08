@@ -3,8 +3,8 @@ import 'package:reeepo/core/controllers/bottom_bar_controller.dart';
 import 'package:reeepo/core/widgets/bottom_bar.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
-import 'package:reeepo/features/search/navigation/search_navigator.dart';
 import 'package:reeepo/features/favorites/navigation/favorites_navigator.dart';
+import 'package:reeepo/features/search/navigation/search_navigator.dart';
 
 class RootScreen extends StatefulWidget {
   const RootScreen({super.key});
@@ -57,7 +57,6 @@ class _RootScreenState extends State<RootScreen> {
             curve: Curves.easeInOut,
           );
         }
-        break;
       case 1:
         // Favorites tab - pop to root and scroll to top
         FavoritesNavigator.popToRoot();
@@ -68,7 +67,6 @@ class _RootScreenState extends State<RootScreen> {
             curve: Curves.easeOut,
           );
         }
-        break;
     }
   }
 

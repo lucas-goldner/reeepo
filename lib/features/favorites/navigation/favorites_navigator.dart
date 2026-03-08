@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:reeepo/features/favorites/screens/favorites_screen.dart';
 
 class FavoritesNavigator extends StatelessWidget {
-  final ScrollController scrollController;
-
   const FavoritesNavigator({required this.scrollController, super.key});
+
+  final ScrollController scrollController;
 
   static void popToRoot() {
     // Placeholder for pop to root functionality

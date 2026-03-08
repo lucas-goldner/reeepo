@@ -1,12 +1,6 @@
 extension type RepositoryId(String value) {}
 
 class Repository {
-  final RepositoryId id;
-  final String name;
-  final String? description;
-  final String? thumbnailUrl;
-  final String? owner;
-
   const Repository({
     required this.id,
     required this.name,
@@ -18,13 +12,20 @@ class Repository {
   factory Repository.fromJson(Map<String, dynamic> json) {
     return Repository(
       id: RepositoryId(json['id']?.toString() ?? ''),
-      name: json['name'] ?? '',
-      description: json['description'],
-      thumbnailUrl: json['thumbnailUrl'],
-      owner: json['owner'],
+      name: (json['name'] as String?) ?? '',
+      description: json['description'] as String?,
+      thumbnailUrl: json['thumbnailUrl'] as String?,
+      owner: json['owner'] as String?,
     );
   }
 
+  final RepositoryId id;
+  final String name;
+  final String? description;
+  final String? thumbnailUrl;
+  final String? owner;
+
+  /// Converts the [Repository] instance to a JSON map.
   Map<String, dynamic> toJson() {
     return {
       'id': id.value,
@@ -72,7 +73,8 @@ class Repository {
 
   @override
   String toString() =>
-      '''Repository(
+      '''
+Repository(
     id: ${id.value},
     name: $name,
     description: $description,

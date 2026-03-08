@@ -5,10 +5,10 @@ import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 
 class BottomBar extends StatefulWidget {
+  const BottomBar({required this.currentIndex, required this.onTap, super.key});
+
   final int currentIndex;
   final ValueChanged<int> onTap;
-
-  const BottomBar({super.key, required this.currentIndex, required this.onTap});
 
   @override
   State<BottomBar> createState() => _BottomBarState();
@@ -26,7 +26,7 @@ class _BottomBarState extends State<BottomBar> with TickerProviderStateMixin {
       duration: const Duration(milliseconds: 600),
       vsync: this,
     );
-    _animation = Tween<double>(begin: 0.0, end: 1.0).animate(
+    _animation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(
         parent: _animationController,
         curve: Curves.easeInOutCubic,
@@ -62,17 +62,17 @@ class _BottomBarState extends State<BottomBar> with TickerProviderStateMixin {
 }
 
 class _CustomBottomBar extends StatelessWidget {
-  final int currentIndex;
-  final ValueChanged<int> onTap;
-  final int previousIndex;
-  final Animation<double> animation;
-
   const _CustomBottomBar({
     required this.currentIndex,
     required this.onTap,
     required this.previousIndex,
     required this.animation,
   });
+
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+  final int previousIndex;
+  final Animation<double> animation;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,6 @@ class _CustomBottomBar extends StatelessWidget {
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 40,
-            spreadRadius: 0,
             offset: const Offset(0, 20),
           ),
         ],
@@ -107,7 +106,6 @@ class _CustomBottomBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(Sizes.size40),
               border: Border.all(
                 color: Colors.white.withValues(alpha: 0.2),
-                width: 1,
               ),
             ),
             child: SizedBox(
@@ -160,17 +158,17 @@ class _CustomBottomBar extends StatelessWidget {
 }
 
 class _GooeyHighlight extends StatelessWidget {
-  final int currentIndex;
-  final int previousIndex;
-  final Animation<double> animation;
-  final int tabCount;
-
   const _GooeyHighlight({
     required this.currentIndex,
     required this.previousIndex,
     required this.animation,
     required this.tabCount,
   });
+
+  final int currentIndex;
+  final int previousIndex;
+  final Animation<double> animation;
+  final int tabCount;
 
   @override
   Widget build(BuildContext context) {
@@ -187,8 +185,8 @@ class _GooeyHighlight extends StatelessWidget {
             currentIndex * itemWidth + (itemWidth - Sizes.size48) / 2;
 
         final clampedAnimation = Tween<double>(
-          begin: 0.0,
-          end: 1.0,
+          begin: 0,
+          end: 1,
         ).animate(CurvedAnimation(parent: animation, curve: Curves.linear));
 
         final animValue = clampedAnimation.value.clamp(0.0, 1.0);
@@ -198,17 +196,17 @@ class _GooeyHighlight extends StatelessWidget {
           end: endPosition,
         ).evaluate(clampedAnimation);
 
-        final stretchRadius = Tween<double>(begin: 24.0, end: 48.0).evaluate(
+        final stretchRadius = Tween<double>(begin: 24, end: 48).evaluate(
           CurvedAnimation(
             parent: clampedAnimation,
-            curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
+            curve: const Interval(0, 0.4, curve: Curves.easeOut),
           ),
         );
 
-        final normalRadius = Tween<double>(begin: 48.0, end: 24.0).evaluate(
+        final normalRadius = Tween<double>(begin: 48, end: 24).evaluate(
           CurvedAnimation(
             parent: clampedAnimation,
-            curve: const Interval(0.6, 1.0, curve: Curves.easeOut),
+            curve: const Interval(0.6, 1, curve: Curves.easeOut),
           ),
         );
 
@@ -246,10 +244,10 @@ class _GooeyHighlight extends StatelessWidget {
 }
 
 class _SelectedIconItem extends StatelessWidget {
+  const _SelectedIconItem({required this.icon, required this.isVisible});
+
   final IconData icon;
   final bool isVisible;
-
-  const _SelectedIconItem({required this.icon, required this.isVisible});
 
   @override
   Widget build(BuildContext context) {
@@ -273,15 +271,15 @@ class _SelectedIconItem extends StatelessWidget {
 }
 
 class _BottomBarItem extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  final bool isVisible;
-
   const _BottomBarItem({
     required this.icon,
     required this.onTap,
     required this.isVisible,
   });
+
+  final IconData icon;
+  final VoidCallback onTap;
+  final bool isVisible;
 
   @override
   Widget build(BuildContext context) {
