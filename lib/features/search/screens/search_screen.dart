@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
+import 'package:reeepo/core/widgets/gradient_box.dart';
 
 class SearchScreen extends StatelessWidget {
   final ScrollController scrollController;
@@ -8,11 +9,16 @@ class SearchScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: CustomScrollView(
+    return GradientBox(
+      child: CustomScrollView(
         controller: scrollController,
         slivers: [
-          SliverAppBar(title: const Text('Search'), floating: true, snap: true),
+          SliverAppBar(
+            title: const Text('Search'),
+            floating: true,
+            snap: true,
+            backgroundColor: Colors.transparent,
+          ),
           SliverFillRemaining(
             child: Center(
               child: Column(
