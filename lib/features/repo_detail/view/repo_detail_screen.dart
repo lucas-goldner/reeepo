@@ -14,6 +14,7 @@ import 'package:reeepo/core/widgets/shimmer_box.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 import 'package:reeepo/features/repo_detail/viewmodel/repo_detail_view_model.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
+import 'package:reeepo/features/repo_detail/widgets/repo_avatar.dart';
 import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
 
 part 'repo_detail_screen.shimmer.dart';
@@ -128,29 +129,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Repository icon and info
-                          Container(
-                            width: Sizes.size80,
-                            height: Sizes.size80,
-                            decoration: BoxDecoration(
-                              color: context.colorScheme.primary,
-                              borderRadius: BorderRadius.circular(Sizes.size16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.1),
-                                  offset: const Offset(
-                                    Sizes.size0,
-                                    Sizes.size4,
-                                  ),
-                                  blurRadius: Sizes.size12,
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.folder,
-                              size: Sizes.size40,
-                              color: Colors.white,
-                            ),
-                          ),
+                          RepoAvatar(repoDetails: repoDetails),
                           Spacings.vBox16,
                           // Repository name
                           Text(
