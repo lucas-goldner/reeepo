@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
@@ -9,13 +10,18 @@ import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
 
 part 'repo_detail_screen.shimmer.dart';
 
-class RepoDetailScreen extends StatelessWidget {
+class RepoDetailScreen extends ConsumerStatefulWidget {
   const RepoDetailScreen({required this.repoDetail, super.key});
 
   static const routeName = '/detail';
 
   final RepoDetail repoDetail;
 
+  @override
+  ConsumerState<RepoDetailScreen> createState() => _RepoDetailScreenState();
+}
+
+class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
   @override
   Widget build(BuildContext context) {
     const loading = false;
@@ -85,6 +91,19 @@ class RepoDetailScreen extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
+                  ),
+                  // Favorite button
+                  Container(
+                    padding: const EdgeInsets.all(Sizes.size8),
+                    decoration: BoxDecoration(
+                      color: context.colorScheme.primary,
+                      borderRadius: BorderRadius.circular(Sizes.size8),
+                    ),
+                    child: const Icon(
+                      Icons.star_outline,
+                      color: Colors.white,
+                      size: Sizes.size20,
+                    ),
                   ),
                 ],
               ),
@@ -245,12 +264,12 @@ class RepoDetailScreen extends StatelessWidget {
                             value: detail.licenseName ?? 'Not specified',
                           ),
                           Spacings.vBox40,
+                          SizedBox(height: bottomPadding),
                         ],
                       ),
               ),
             ),
           ),
-          SizedBox(height: bottomPadding),
         ],
       ),
     );
