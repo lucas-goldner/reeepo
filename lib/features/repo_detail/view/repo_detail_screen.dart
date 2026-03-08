@@ -1,51 +1,47 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import 'package:reeepo/core/extensions/ctx_ex.dart';
+import 'package:reeepo/core/model/repository.dart';
+import 'package:reeepo/core/store/repo_detail_store.dart';
+import 'package:reeepo/core/store/repositories_store.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/core/widgets/shimmer_box.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
+import 'package:reeepo/features/repo_detail/viewmodel/repo_detail_view_model.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
 import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
 
 part 'repo_detail_screen.shimmer.dart';
 
-class RepoDetailScreen extends ConsumerStatefulWidget {
-  const RepoDetailScreen({required this.repoDetail, super.key});
+class RepoDetailScreen extends HookConsumerWidget {
+  const RepoDetailScreen({required this.repoDetailId, super.key});
 
   static const routeName = '/detail';
 
-  final RepoDetail repoDetail;
+  final String repoDetailId;
 
   @override
-  ConsumerState<RepoDetailScreen> createState() => _RepoDetailScreenState();
-}
-
-class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
-  @override
-  Widget build(BuildContext context) {
-    const loading = false;
-    // Mock data for demo purposes
-    final mockRepoDetail = RepoDetail(
-      id: RepoDetailId('1'),
-      fullName: 'flutter/flutter',
-      ownerAvatarUrl: 'https://avatars.githubusercontent.com/u/14101776?v=4',
-      subscribersCount: 2500,
-      repositoryUrl: 'https://github.com/flutter/flutter',
-      ownerName: 'Flutter Team',
-      licenseName: 'BSD 3-Clause',
-      licenseUrl: 'https://github.com/flutter/flutter/blob/master/LICENSE',
-      description:
-          'Flutter is an open-source framework by Google for building '
-          'beautiful, natively compiled, multi-platform applications from '
-          'a single codebase.',
-      starsCount: 165000,
-      forksCount: 27000,
-      language: 'Dart',
+  Widget build(BuildContext context, WidgetRef ref) {
+    final viewPhase = ref.watch(repoDetailViewModelProvider);
+    final repoDetails = ref.watch(
+      repoDetailProvider(RepoDetailId(repoDetailId)),
     );
 
-    final detail = mockRepoDetail;
+    useEffect(() {
+      scheduleMicrotask(() {
+        final repositories = ref.read(repositoriesStoreProvider);
+        final repo = repositories[RepositoryId(repoDetailId)];
+        ref.read(repoDetailViewModelProvider.notifier).initState(repo: repo);
+      });
+      return null;
+    }, [repoDetailId]);
 
+    final loading = viewPhase.isFetching;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
 
     return GradientBox(
@@ -84,7 +80,7 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                             borderRadius: Sizes.size8,
                           )
                         : Text(
-                            detail.fullName ?? 'Repository',
+                            repoDetails?.fullName ?? 'Repository',
                             style: context.textTheme.titleMedium.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -121,6 +117,13 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                 child: loading
                     // ignore: dead_code
                     ? const _RepoDetailShimmer()
+                    : repoDetails == null
+                    ? Center(
+                        child: Text(
+                          'Failed to load repository details',
+                          style: context.textTheme.bodyMedium,
+                        ),
+                      )
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -151,7 +154,7 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                           Spacings.vBox16,
                           // Repository name
                           Text(
-                            'Flutter',
+                            repoDetails.fullName ?? 'Repository',
                             style: context.textTheme.headlineMedium.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -161,10 +164,8 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                           Spacings.vBox4,
                           // Owner
                           Text(
-                            detail.ownerName ?? 'Unknown Owner',
-                            style: context.textTheme.bodyMedium.copyWith(
-                              color: context.colorScheme.secondary,
-                            ),
+                            repoDetails.ownerName ?? 'Unknown Owner',
+                            style: context.textTheme.bodyMedium,
                           ),
                           Spacings.vBox32,
 
@@ -193,7 +194,8 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                               ],
                             ),
                             child: Text(
-                              detail.description ?? 'No description available',
+                              repoDetails.description ??
+                                  'No description available',
                               style: context.textTheme.bodyMedium,
                             ),
                           ),
@@ -213,7 +215,8 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                                 child: StatCard(
                                   icon: Icons.star,
                                   label: 'Stars',
-                                  value: (detail.starsCount ?? 0).formatted,
+                                  value:
+                                      (repoDetails.starsCount ?? 0).formatted,
                                   color: Colors.amber,
                                 ),
                               ),
@@ -222,7 +225,8 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                                 child: StatCard(
                                   icon: Icons.call_split,
                                   label: 'Forks',
-                                  value: (detail.forksCount ?? 0).formatted,
+                                  value:
+                                      (repoDetails.forksCount ?? 0).formatted,
                                   color: Colors.blue,
                                 ),
                               ),
@@ -235,8 +239,8 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                                 child: StatCard(
                                   icon: Icons.people,
                                   label: 'Subscribers',
-                                  value:
-                                      (detail.subscribersCount ?? 0).formatted,
+                                  value: (repoDetails.subscribersCount ?? 0)
+                                      .formatted,
                                   color: Colors.green,
                                 ),
                               ),
@@ -255,13 +259,13 @@ class _RepoDetailScreenState extends ConsumerState<RepoDetailScreen> {
                           DetailItem(
                             icon: Icons.code,
                             label: 'Language',
-                            value: detail.language ?? 'Not specified',
+                            value: repoDetails.language ?? 'Not specified',
                           ),
                           Spacings.vBox16,
                           DetailItem(
                             icon: Icons.description,
                             label: 'License',
-                            value: detail.licenseName ?? 'Not specified',
+                            value: repoDetails.licenseName ?? 'Not specified',
                           ),
                           Spacings.vBox40,
                           SizedBox(height: bottomPadding),

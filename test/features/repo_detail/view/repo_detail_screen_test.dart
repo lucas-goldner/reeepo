@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 import 'package:reeepo/features/repo_detail/view/repo_detail_screen.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
@@ -7,38 +9,55 @@ import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
 
 import '../../../widget_test_helper.dart';
 
+class _MockRepoDetailStore extends RepoDetailStore {
+  _MockRepoDetailStore(this.mockRepoDetail);
+
+  final RepoDetail mockRepoDetail;
+
+  @override
+  Map<RepoDetailId, RepoDetail> build() {
+    return {mockRepoDetail.id: mockRepoDetail};
+  }
+}
+
 void main() {
   group('RepoDetailScreen Widget', () {
     testWidgets('RepoDetailScreen displays repository information', (
       WidgetTester tester,
     ) async {
       // Given
-      final repoDetail = RepoDetail(
-        id: RepoDetailId('1'),
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
         fullName: 'flutter/flutter',
-        ownerAvatarUrl: 'https://avatars.githubusercontent.com/u/14101776?v=4',
-        subscribersCount: 2500,
-        repositoryUrl: 'https://github.com/flutter/flutter',
-        ownerName: 'Flutter Team',
-        licenseName: 'BSD 3-Clause',
-        licenseUrl: 'https://github.com/flutter/flutter/blob/master/LICENSE',
-        description:
-            'Flutter is an open-source framework by Google for building '
-            'beautiful, natively compiled, multi-platform applications from '
-            'a single codebase.',
+        description: 'Flutter makes it easy and fast to build beautiful apps.',
         starsCount: 165000,
         forksCount: 27000,
+        subscribersCount: 3200,
         language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
       );
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: RepoDetailScreen(repoDetail: repoDetail),
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
           ),
         ),
       );
+
+      await tester.pumpAndSettle();
 
       // Then
       expect(find.text('flutter/flutter'), findsOneWidget);
@@ -52,29 +71,38 @@ void main() {
       WidgetTester tester,
     ) async {
       // Given
-      final repoDetail = RepoDetail(
-        id: RepoDetailId('1'),
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
         fullName: 'flutter/flutter',
-        ownerAvatarUrl: 'https://avatars.githubusercontent.com/u/14101776?v=4',
-        subscribersCount: 2500,
-        repositoryUrl: 'https://github.com/flutter/flutter',
-        ownerName: 'Flutter Team',
-        licenseName: 'BSD 3-Clause',
-        licenseUrl: 'https://github.com/flutter/flutter/blob/master/LICENSE',
-        description: 'A test repository',
+        description: 'Flutter framework',
         starsCount: 165000,
         forksCount: 27000,
+        subscribersCount: 3200,
         language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
       );
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: RepoDetailScreen(repoDetail: repoDetail),
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
           ),
         ),
       );
+
+      await tester.pumpAndSettle();
 
       // Then
       expect(find.byType(StatCard), findsWidgets);
@@ -87,29 +115,38 @@ void main() {
       WidgetTester tester,
     ) async {
       // Given
-      final repoDetail = RepoDetail(
-        id: RepoDetailId('1'),
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
         fullName: 'flutter/flutter',
-        ownerAvatarUrl: 'https://avatars.githubusercontent.com/u/14101776?v=4',
-        subscribersCount: 2500,
-        repositoryUrl: 'https://github.com/flutter/flutter',
-        ownerName: 'Flutter Team',
-        licenseName: 'BSD 3-Clause',
-        licenseUrl: 'https://github.com/flutter/flutter/blob/master/LICENSE',
-        description: 'A test repository',
+        description: 'Flutter framework',
         starsCount: 165000,
         forksCount: 27000,
+        subscribersCount: 3200,
         language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
       );
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: RepoDetailScreen(repoDetail: repoDetail),
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
           ),
         ),
       );
+
+      await tester.pumpAndSettle();
 
       // Then
       expect(find.byType(DetailItem), findsWidgets);
@@ -123,29 +160,38 @@ void main() {
       WidgetTester tester,
     ) async {
       // Given
-      final repoDetail = RepoDetail(
-        id: RepoDetailId('1'),
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
         fullName: 'flutter/flutter',
-        ownerAvatarUrl: 'https://avatars.githubusercontent.com/u/14101776?v=4',
-        subscribersCount: 2500,
-        repositoryUrl: 'https://github.com/flutter/flutter',
-        ownerName: 'Flutter Team',
-        licenseName: 'BSD 3-Clause',
-        licenseUrl: 'https://github.com/flutter/flutter/blob/master/LICENSE',
-        description: 'A test repository',
+        description: 'Flutter framework',
         starsCount: 165000,
         forksCount: 27000,
+        subscribersCount: 3200,
         language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
       );
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: RepoDetailScreen(repoDetail: repoDetail),
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
           ),
         ),
       );
+
+      await tester.pumpAndSettle();
 
       // Then
       expect(find.byIcon(Icons.arrow_back), findsOneWidget);
@@ -155,29 +201,38 @@ void main() {
       WidgetTester tester,
     ) async {
       // Given
-      final repoDetail = RepoDetail(
-        id: RepoDetailId('1'),
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
         fullName: 'flutter/flutter',
-        ownerAvatarUrl: 'https://avatars.githubusercontent.com/u/14101776?v=4',
-        subscribersCount: 2500,
-        repositoryUrl: 'https://github.com/flutter/flutter',
-        ownerName: 'Flutter Team',
-        licenseName: 'BSD 3-Clause',
-        licenseUrl: 'https://github.com/flutter/flutter/blob/master/LICENSE',
-        description: 'A test repository',
+        description: 'Flutter framework',
         starsCount: 165000,
         forksCount: 27000,
+        subscribersCount: 3200,
         language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
       );
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: RepoDetailScreen(repoDetail: repoDetail),
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
           ),
         ),
       );
+
+      await tester.pumpAndSettle();
 
       // Then
       expect(find.byIcon(Icons.star_outline), findsOneWidget);
