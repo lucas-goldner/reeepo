@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:reeepo/system/foundation/state_transition.dart';
 
-import 'state_transition.dart';
-
-mixin ViewModelMixin<State> on AutoDisposeNotifier<State> {
+mixin ViewModelMixin<State> on AnyNotifier<State, State> {
   /// Execute state transition if mounted, else do nothing.
   @protected
   void emit(StateTransition<State> transition) {
@@ -14,7 +13,7 @@ mixin ViewModelMixin<State> on AutoDisposeNotifier<State> {
   /// Execute state transition if mounted, else do nothing.
   @protected
   void emitAll(Iterable<StateTransition<State>> transitions) {
-    state = transitions.fold(state, (acc, t) => t(acc));
+    state = transitions.fold(state, (acc, t) => t.next(acc));
   }
 
   /// Execute async action with enclosing state transition pair.
@@ -24,10 +23,10 @@ mixin ViewModelMixin<State> on AutoDisposeNotifier<State> {
     Future<U> Function() action,
   ) async {
     try {
-      emit(transitions.start);
+      emitAll(transitions.start);
       return await action();
     } finally {
-      emit(transitions.end);
+      emitAll(transitions.end);
     }
   }
 }
