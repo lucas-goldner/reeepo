@@ -3,8 +3,11 @@ extension type RepoDetailId(String value) {}
 class RepoDetail {
   const RepoDetail({
     required this.id,
-    required this.repositoryUrl,
-    required this.ownerName,
+    this.fullName,
+    this.ownerAvatarUrl,
+    this.subscribersCount,
+    this.repositoryUrl,
+    this.ownerName,
     this.licenseName,
     this.licenseUrl,
     this.description,
@@ -16,8 +19,11 @@ class RepoDetail {
   factory RepoDetail.fromJson(Map<String, dynamic> json) {
     return RepoDetail(
       id: RepoDetailId(json['id']?.toString() ?? ''),
-      repositoryUrl: json['repositoryUrl'] as String? ?? '',
-      ownerName: json['ownerName'] as String? ?? '',
+      fullName: json['fullName'] as String?,
+      ownerAvatarUrl: json['ownerAvatarUrl'] as String?,
+      subscribersCount: json['subscribersCount'] as int?,
+      repositoryUrl: json['repositoryUrl'] as String?,
+      ownerName: json['ownerName'] as String?,
       licenseName: json['licenseName'] as String?,
       licenseUrl: json['licenseUrl'] as String?,
       description: json['description'] as String?,
@@ -28,8 +34,11 @@ class RepoDetail {
   }
 
   final RepoDetailId id;
-  final String repositoryUrl;
-  final String ownerName;
+  final String? fullName;
+  final String? ownerAvatarUrl;
+  final int? subscribersCount;
+  final String? repositoryUrl;
+  final String? ownerName;
   final String? licenseName;
   final String? licenseUrl;
   final String? description;
@@ -40,6 +49,9 @@ class RepoDetail {
   Map<String, dynamic> toJson() {
     return {
       'id': id.value,
+      'fullName': fullName,
+      'ownerAvatarUrl': ownerAvatarUrl,
+      'subscribersCount': subscribersCount,
       'repositoryUrl': repositoryUrl,
       'ownerName': ownerName,
       'licenseName': licenseName,
@@ -53,6 +65,9 @@ class RepoDetail {
 
   RepoDetail copyWith({
     RepoDetailId? id,
+    String? fullName,
+    String? ownerAvatarUrl,
+    int? subscribersCount,
     String? repositoryUrl,
     String? ownerName,
     String? licenseName,
@@ -64,6 +79,9 @@ class RepoDetail {
   }) {
     return RepoDetail(
       id: id ?? this.id,
+      fullName: fullName ?? this.fullName,
+      ownerAvatarUrl: ownerAvatarUrl ?? this.ownerAvatarUrl,
+      subscribersCount: subscribersCount ?? this.subscribersCount,
       repositoryUrl: repositoryUrl ?? this.repositoryUrl,
       ownerName: ownerName ?? this.ownerName,
       licenseName: licenseName ?? this.licenseName,
@@ -81,6 +99,9 @@ class RepoDetail {
       other is RepoDetail &&
           runtimeType == other.runtimeType &&
           id == other.id &&
+          fullName == other.fullName &&
+          ownerAvatarUrl == other.ownerAvatarUrl &&
+          subscribersCount == other.subscribersCount &&
           repositoryUrl == other.repositoryUrl &&
           ownerName == other.ownerName &&
           licenseName == other.licenseName &&
@@ -93,6 +114,9 @@ class RepoDetail {
   @override
   int get hashCode =>
       id.hashCode ^
+      fullName.hashCode ^
+      ownerAvatarUrl.hashCode ^
+      subscribersCount.hashCode ^
       repositoryUrl.hashCode ^
       ownerName.hashCode ^
       licenseName.hashCode ^
@@ -107,6 +131,9 @@ class RepoDetail {
       '''
 RepoDetail(
     id: ${id.value},
+    fullName: $fullName,
+    ownerAvatarUrl: $ownerAvatarUrl,
+    subscribersCount: $subscribersCount,
     repositoryUrl: $repositoryUrl,
     ownerName: $ownerName,
     licenseName: $licenseName,
