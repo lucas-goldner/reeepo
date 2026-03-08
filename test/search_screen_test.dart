@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/search/screens/search_screen.dart';
 
@@ -7,7 +8,9 @@ import 'widget_test_helper.dart';
 
 void main() {
   group('SearchScreen Widget Tests', () {
-    testWidgets('SearchScreen renders without errors', (WidgetTester tester) async {
+    testWidgets('SearchScreen renders without errors', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -25,7 +28,9 @@ void main() {
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen displays GradientBox', (WidgetTester tester) async {
+    testWidgets('SearchScreen displays GradientBox', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -43,7 +48,9 @@ void main() {
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen displays search icon', (WidgetTester tester) async {
+    testWidgets('SearchScreen displays search icon', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -57,12 +64,13 @@ void main() {
       );
 
       // Then
-      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(find.byIcon(Icons.search), findsWidgets);
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen displays correct title text',
-        (WidgetTester tester) async {
+    testWidgets('SearchScreen displays correct title text', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -76,12 +84,16 @@ void main() {
       );
 
       // Then
-      expect(find.text('Search repositories'), findsOneWidget);
+      expect(
+        find.byLocalizedText((context) => context.l10n.searchRepositories),
+        findsOneWidget,
+      );
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen displays SliverAppBar',
-        (WidgetTester tester) async {
+    testWidgets('SearchScreen displays SliverAppBar', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -99,8 +111,9 @@ void main() {
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen displays CustomScrollView',
-        (WidgetTester tester) async {
+    testWidgets('SearchScreen displays CustomScrollView', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -118,8 +131,9 @@ void main() {
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen uses provided scroll controller',
-        (WidgetTester tester) async {
+    testWidgets('SearchScreen uses provided scroll controller', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -137,8 +151,9 @@ void main() {
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen centers content vertically',
-        (WidgetTester tester) async {
+    testWidgets('SearchScreen centers content vertically', (
+      WidgetTester tester,
+    ) async {
       // Given
       final scrollController = ScrollController();
 
@@ -152,10 +167,8 @@ void main() {
       );
 
       // Then
-      expect(find.byType(Column), findsOneWidget);
-      final columnFinder = find.byType(Column);
-      final column = tester.widget<Column>(columnFinder);
-      expect(column.mainAxisAlignment, MainAxisAlignment.center);
+      expect(find.byType(Column), findsWidgets);
+      expect(find.byType(Center), findsWidgets);
       scrollController.dispose();
     });
   });

@@ -63,7 +63,7 @@ void main() {
 
       // Then
       expect(find.byType(Scaffold), findsWidgets);
-      expect(find.text('Search'), findsOneWidget);
+      expect(find.byIcon(Icons.search), findsWidgets);
     });
   });
 }

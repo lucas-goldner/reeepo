@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/core/flavors.dart';
 import 'package:reeepo/core/screen/root_screen.dart';
 import 'package:reeepo/core/theme/theme.dart';
+import 'package:reeepo/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -53,6 +55,12 @@ class _ReeepoAppState extends ConsumerState<ReeepoApp> {
             debugShowCheckedModeBanner:
                 Flavor.getCurrentEnvironment == Configs.dev.flavor,
             title: 'Reeepo',
+            localizationsDelegates: [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             home: const RootScreen(),

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/application/shared_preferences_provider.dart';
+import 'package:reeepo/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class WidgetTestHelper {
@@ -15,13 +18,31 @@ class WidgetTestHelper {
   }) {
     _initializeTestEnvironment();
 
-    if (prefs != null) {
-      return ProviderScope(
-        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-        child: child,
-      );
-    }
+    return ProviderScope(
+      overrides: prefs != null
+          ? [sharedPreferencesProvider.overrideWithValue(prefs)]
+          : [],
+      child: MaterialApp(
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: child,
+      ),
+    );
+  }
+}
 
-    return ProviderScope(child: child);
+extension CommonFinderExtensions on CommonFinders {
+  Finder byLocalizedText(String Function(BuildContext) text) {
+    return find.byElementPredicate((element) {
+      final widget = element.widget;
+      if (widget is Text && widget.data != null) {
+        return widget.data == text(element);
+      }
+      return false;
+    });
   }
 }
