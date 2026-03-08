@@ -14,7 +14,6 @@ void main() {
       final mockRepoDetail = RepoDetail(
         id: RepoDetailId('1'),
         fullName: 'flutter/flutter',
-        ownerAvatarUrl: null,
       );
 
       // When
@@ -65,7 +64,6 @@ void main() {
       final mockRepoDetail = RepoDetail(
         id: RepoDetailId('1'),
         fullName: 'flutter/flutter',
-        ownerAvatarUrl: null,
       );
 
       // When
@@ -121,7 +119,6 @@ void main() {
       final mockRepoDetailWithoutAvatar = RepoDetail(
         id: RepoDetailId('2'),
         fullName: 'test/test',
-        ownerAvatarUrl: null,
       );
 
       // When

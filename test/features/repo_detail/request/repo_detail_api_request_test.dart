@@ -128,7 +128,7 @@ void main() {
       );
 
       // Then
-      expect(request.parameters, {});
+      expect(request.parameters, <String, dynamic>{});
     });
 
     test('Given API request, '
@@ -140,7 +140,7 @@ void main() {
       );
 
       // Then
-      expect(request.data, {});
+      expect(request.data, <String, dynamic>{});
     });
 
     test('Given different owner and repo names, '
