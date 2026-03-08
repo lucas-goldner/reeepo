@@ -4,6 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/core/flavors.dart';
 import 'package:reeepo/core/screen/root_screen.dart';
+import 'package:reeepo/core/theme/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -52,9 +53,8 @@ class _ReeepoAppState extends ConsumerState<ReeepoApp> {
             debugShowCheckedModeBanner:
                 Flavor.getCurrentEnvironment == Configs.dev.flavor,
             title: 'Reeepo',
-            theme: ThemeData(
-              colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-            ),
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
             home: const RootScreen(),
           ),
         );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/search/screens/search_screen.dart';
 
 import 'widget_test_helper.dart';
@@ -24,7 +25,7 @@ void main() {
       scrollController.dispose();
     });
 
-    testWidgets('SearchScreen displays Scaffold', (WidgetTester tester) async {
+    testWidgets('SearchScreen displays GradientBox', (WidgetTester tester) async {
       // Given
       final scrollController = ScrollController();
 
@@ -38,7 +39,7 @@ void main() {
       );
 
       // Then
-      expect(find.byType(Scaffold), findsOneWidget);
+      expect(find.byType(GradientBox), findsOneWidget);
       scrollController.dispose();
     });
 

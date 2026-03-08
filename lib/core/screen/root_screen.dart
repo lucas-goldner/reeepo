@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:reeepo/core/controllers/bottom_bar_controller.dart';
 import 'package:reeepo/core/widgets/bottom_bar.dart';
+import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/search/navigation/search_navigator.dart';
 import 'package:reeepo/features/favorites/navigation/favorites_navigator.dart';
 
@@ -94,18 +95,22 @@ class _RootScreenState extends State<RootScreen> {
               }
             }
           },
-          child: Scaffold(
-            body: body,
-            bottomNavigationBar: BottomBar(
-              currentIndex: _bottomBarController.currentIndex,
-              onTap: (index) {
-                if (index == _bottomBarController.currentIndex) {
-                  // Tapped on already selected tab - reset to root
-                  _resetTabToRoot(index);
-                } else {
-                  _onOtherTabSelected(index);
-                }
-              },
+          child: GradientBox(
+            child: Scaffold(
+              extendBodyBehindAppBar: true,
+              backgroundColor: Colors.transparent,
+              body: body,
+              bottomNavigationBar: BottomBar(
+                currentIndex: _bottomBarController.currentIndex,
+                onTap: (index) {
+                  if (index == _bottomBarController.currentIndex) {
+                    // Tapped on already selected tab - reset to root
+                    _resetTabToRoot(index);
+                  } else {
+                    _onOtherTabSelected(index);
+                  }
+                },
+              ),
             ),
           ),
         );
