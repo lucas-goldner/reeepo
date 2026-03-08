@@ -1,11 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:http/http.dart' as http;
+
+import 'package:reeepo/core/application/api_client_provider.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
+import 'package:reeepo/core/http/client/api_client_impl.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/search/view/search_screen.dart';
 import 'package:reeepo/features/search/widgets/search_repositories_empty.dart';
 
+import '../../../helpers/fake/fake_http_client.dart';
 import '../../../widget_test_helper.dart';
+
+Widget _buildSearchScreenWithMockedApi(ScrollController scrollController) {
+  final fakeHttpClient = FakeHttpClient(responses: []);
+  // Provide a default empty response for search queries
+  fakeHttpClient.responses.add(
+    http.Response(
+      '{"total_count": 0, "incomplete_results": false, "items": []}',
+      200,
+    ),
+  );
+
+  return ProviderScope(
+    overrides: [
+      apiClientProvider.overrideWithValue(
+        ApiClientImpl(
+          httpClient: fakeHttpClient,
+          baseUrl: 'https://api.github.com',
+        ),
+      ),
+    ],
+    child: WidgetTestHelper.buildTestApp(
+      child: MaterialApp(
+        home: SearchScreen(scrollController: scrollController),
+      ),
+    ),
+  );
+}
 
 void main() {
   group('SearchScreen Widget Tests', () {
@@ -17,11 +50,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -37,11 +66,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -57,11 +82,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -77,11 +98,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -100,11 +117,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -120,11 +133,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -140,11 +149,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -160,11 +165,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -180,11 +181,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       // Then
@@ -199,11 +196,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       final textField = find.byType(TextField);
@@ -226,11 +219,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       final textField = find.byType(TextField);
@@ -250,11 +239,7 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
-            home: SearchScreen(scrollController: scrollController),
-          ),
-        ),
+        _buildSearchScreenWithMockedApi(scrollController),
       );
 
       final textField = find.byType(TextField);

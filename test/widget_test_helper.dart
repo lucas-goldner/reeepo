@@ -18,10 +18,12 @@ class WidgetTestHelper {
   }) {
     _initializeTestEnvironment();
 
+    final overrides = <dynamic>[
+      if (prefs != null) sharedPreferencesProvider.overrideWithValue(prefs),
+    ];
+
     return ProviderScope(
-      overrides: prefs != null
-          ? [sharedPreferencesProvider.overrideWithValue(prefs)]
-          : [],
+      overrides: overrides.cast(),
       child: MaterialApp(
         localizationsDelegates: const [
           AppLocalizations.delegate,
