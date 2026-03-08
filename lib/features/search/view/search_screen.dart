@@ -5,6 +5,7 @@ import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/store/repositories_store.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
+import 'package:reeepo/features/repo_detail/view/repo_detail_screen.dart';
 import 'package:reeepo/features/search/hooks/use_debouncer.dart';
 import 'package:reeepo/features/search/viewmodel/search_view_model.dart';
 import 'package:reeepo/features/search/widgets/search_bar.dart';
@@ -60,7 +61,12 @@ class SearchScreen extends HookConsumerWidget {
             (_, true) => const SliverFillRemaining(
               child: SearchRepositoriesEmpty(),
             ),
-            (_, false) => SearchRepositoriesList(repositories: repositories),
+            (_, false) => SearchRepositoriesList(
+              repositories: repositories,
+              onRepositoryTap: (repo) {
+                Navigator.of(context).pushNamed(RepoDetailScreen.routeName);
+              },
+            ),
           },
         ],
       ),
