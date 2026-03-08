@@ -5,6 +5,7 @@ import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 import 'package:reeepo/features/repo_detail/view/repo_detail_screen.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
+import 'package:reeepo/features/repo_detail/widgets/repo_avatar.dart';
 import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
 
 import '../../../widget_test_helper.dart';
@@ -60,7 +61,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Then
-      expect(find.text('flutter/flutter'), findsOneWidget);
+      expect(find.text('flutter/flutter'), findsWidgets);
       expect(find.text('Flutter Team'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
       expect(find.text('Repository Stats'), findsOneWidget);
@@ -236,6 +237,47 @@ void main() {
 
       // Then
       expect(find.byIcon(Icons.star_outline), findsOneWidget);
+    });
+
+    testWidgets('RepoDetailScreen displays RepoAvatar widget', (
+      WidgetTester tester,
+    ) async {
+      // Given
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
+        fullName: 'flutter/flutter',
+        description: 'Flutter framework',
+        starsCount: 165000,
+        forksCount: 27000,
+        subscribersCount: 3200,
+        language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
+      );
+
+      // When
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Then
+      expect(find.byType(RepoAvatar), findsOneWidget);
     });
   });
 }
