@@ -18,7 +18,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
+          child: const MaterialApp(
             home: Scaffold(
               body: StatCard(
                 icon: testIcon,
@@ -43,7 +43,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
+          child: const MaterialApp(
             home: Scaffold(
               body: StatCard(
                 icon: Icons.call_split,
@@ -71,7 +71,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: MaterialApp(
+          child: const MaterialApp(
             home: Scaffold(
               body: StatCard(
                 icon: Icons.people,
