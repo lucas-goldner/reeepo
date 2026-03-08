@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/search/widgets/search_bar.dart';
@@ -22,7 +23,7 @@ class SearchScreen extends StatelessWidget {
             backgroundColor: Colors.transparent,
             flexibleSpace: FlexibleSpaceBar(
               titlePadding: EdgeInsets.symmetric(horizontal: Sizes.size16),
-              title: Searchbar(hintText: 'Search repositories...'),
+              title: Searchbar(hintText: context.l10n.searchHint),
               centerTitle: false,
             ),
           ),
