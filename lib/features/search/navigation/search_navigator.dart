@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:reeepo/features/search/screens/search_screen.dart';
+
+import 'package:reeepo/features/search/view/search_screen.dart';
 
 class SearchNavigator extends StatelessWidget {
   const SearchNavigator({required this.scrollController, super.key});

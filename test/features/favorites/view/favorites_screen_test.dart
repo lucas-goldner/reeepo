@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reeepo/features/favorites/screens/favorites_screen.dart';
+import 'package:reeepo/features/favorites/view/favorites_screen.dart';
 
-import 'widget_test_helper.dart';
+import '../../../widget_test_helper.dart';
 
 void main() {
   group('FavoritesScreen Widget Tests', () {

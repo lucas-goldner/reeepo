@@ -5,8 +5,6 @@ class SearchFacade {
     required Ref ref,
     required String query,
   }) async {
-    print('Searching for repositories with query: $query');
     await Future<void>.delayed(const Duration(seconds: 1));
-    print('FETCHED REPOS');
   }
 }

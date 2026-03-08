@@ -6,7 +6,7 @@ import 'package:reeepo/core/store/repositories_store.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/search/hooks/use_debouncer.dart';
-import 'package:reeepo/features/search/providers/search_view_model.dart';
+import 'package:reeepo/features/search/viewmodel/search_view_model.dart';
 import 'package:reeepo/features/search/widgets/search_bar.dart';
 import 'package:reeepo/features/search/widgets/search_repositories_empty.dart';
 import 'package:reeepo/features/search/widgets/search_repositories_list.dart';

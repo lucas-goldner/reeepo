@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reeepo/core/screen/root_screen.dart';
+import 'package:reeepo/core/view/root_screen.dart';
 import 'package:reeepo/main.dart';
 
 import 'widget_test_helper.dart';

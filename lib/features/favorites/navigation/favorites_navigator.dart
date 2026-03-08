@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:reeepo/features/favorites/screens/favorites_screen.dart';
+import 'package:reeepo/features/favorites/view/favorites_screen.dart';
 
 class FavoritesNavigator extends StatelessWidget {
   const FavoritesNavigator({required this.scrollController, super.key});
