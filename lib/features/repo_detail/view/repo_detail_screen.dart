@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:reeepo/core/constants.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/model/repository.dart';
 import 'package:reeepo/core/store/repositories_store.dart';
@@ -55,6 +56,7 @@ class RepoDetailScreen extends HookConsumerWidget {
 
     return GradientBox(
       child: Column(
+        key: const Key(WidgetKeys.detailScreen),
         children: [
           // Fixed Header Section with Back Button and Full Name
           SafeArea(
@@ -65,6 +67,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                 children: [
                   // Back button
                   GestureDetector(
+                    key: const Key(WidgetKeys.backButton),
                     onTap: () => Navigator.of(context).pop(),
                     child: Container(
                       padding: const EdgeInsets.all(Sizes.size8),
@@ -98,6 +101,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                   ),
                   // Favorite button
                   GestureDetector(
+                    key: const Key(WidgetKeys.starButton),
                     onTap: () {
                       if (isFavorited && repoDetails != null) {
                         ref

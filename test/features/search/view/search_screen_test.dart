@@ -7,7 +7,6 @@ import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/http/client/api_client_impl.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/search/view/search_screen.dart';
-import 'package:reeepo/features/search/widgets/search_repositories_empty.dart';
 
 import '../../../helpers/fake/fake_http_client.dart';
 import '../../../widget_test_helper.dart';
@@ -170,7 +169,7 @@ void main() {
     });
 
     testWidgets('Given SearchScreen, when initial state, '
-        'then displays empty state', (WidgetTester tester) async {
+        'then displays home screen', (WidgetTester tester) async {
       // Given
       final scrollController = ScrollController();
 
@@ -179,8 +178,9 @@ void main() {
         _buildSearchScreenWithMockedApi(scrollController),
       );
 
-      // Then
-      expect(find.byType(SearchRepositoriesEmpty), findsOneWidget);
+      // Then - should display home screen with search icon
+      expect(find.byIcon(Icons.search), findsWidgets);
+      expect(find.byType(Center), findsWidgets);
       scrollController.dispose();
     });
 

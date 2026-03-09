@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:reeepo/core/constants.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 
@@ -61,6 +62,7 @@ class Searchbar extends HookWidget {
           Spacings.hBox12,
           Expanded(
             child: TextField(
+              key: const Key(WidgetKeys.searchField),
               controller: textController,
               onSubmitted: onSubmitted,
               style: context.textTheme.bodyMedium.copyWith(
