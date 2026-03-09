@@ -7,12 +7,8 @@ import 'package:reeepo/l10n/app_localizations_en.dart';
 extension BuildContextEX on BuildContext {
   ThemeData get theme => Theme.of(this);
   ColorScheme get colorScheme => Theme.of(this).colorScheme;
-  LinearGradient get primaryGradient {
-    final isDarkMode = Theme.of(this).brightness == Brightness.dark;
-    return isDarkMode
-        ? AppGradients.darkPrimaryGradient
-        : AppGradients.primaryGradient;
-  }
+  GradientThemeExtension get gradients =>
+      Theme.of(this).extension<GradientThemeExtension>()!;
 
   TextThemeWrapper get textTheme =>
       TextThemeWrapper.wrap(Theme.of(this).textTheme);

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:reeepo/core/application/api_client_provider.dart';
@@ -23,8 +22,9 @@ Widget _buildSearchScreenWithMockedApi(ScrollController scrollController) {
     ),
   );
 
-  return ProviderScope(
-    overrides: [
+  return WidgetTestHelper.buildTestApp(
+    child: SearchScreen(scrollController: scrollController),
+    additionalOverrides: [
       apiClientProvider.overrideWithValue(
         ApiClientImpl(
           httpClient: fakeHttpClient,
@@ -32,11 +32,6 @@ Widget _buildSearchScreenWithMockedApi(ScrollController scrollController) {
         ),
       ),
     ],
-    child: WidgetTestHelper.buildTestApp(
-      child: MaterialApp(
-        home: SearchScreen(scrollController: scrollController),
-      ),
-    ),
   );
 }
 

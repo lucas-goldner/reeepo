@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/model/repository.dart';
-
+import 'package:reeepo/core/model/view_model_mixin.dart';
 import 'package:reeepo/core/model/view_phase.dart';
 import 'package:reeepo/features/repo_detail/facade/repo_detail_facade.dart';
-import 'package:reeepo/system/foundation/view_model_mixin.dart';
 
 final repoDetailViewModelProvider =
     NotifierProvider<RepoDetailViewModel, RepoDetailPhase>(

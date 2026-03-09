@@ -15,7 +15,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen()),
+          child: const RootScreen(),
         ),
       );
 
@@ -29,7 +29,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen()),
+          child: const RootScreen(),
         ),
       );
 
@@ -41,7 +41,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen()),
+          child: const RootScreen(),
         ),
       );
 
@@ -55,7 +55,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen()),
+          child: const RootScreen(),
         ),
       );
 
@@ -69,7 +69,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen()),
+          child: const RootScreen(),
         ),
       );
 
@@ -90,7 +90,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen(key: key)),
+          child: const RootScreen(key: key),
         ),
       );
 
@@ -104,7 +104,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen()),
+          child: const RootScreen(),
         ),
       );
 
@@ -119,7 +119,7 @@ void main() {
       // When
       await tester.pumpWidget(
         WidgetTestHelper.buildTestApp(
-          child: const MaterialApp(home: RootScreen()),
+          child: const RootScreen(),
         ),
       );
 

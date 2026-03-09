@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/model/repository.dart';
-import 'package:reeepo/core/store/favorites_store.dart';
-import 'package:reeepo/core/store/repo_detail_store.dart';
+import 'package:reeepo/features/favorites/store/favorites_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
+import 'package:reeepo/features/repo_detail/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/view/repo_detail_screen.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
 import 'package:reeepo/features/repo_detail/widgets/repo_avatar.dart';
@@ -57,17 +56,13 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 
@@ -102,17 +97,13 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 
@@ -146,17 +137,13 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 
@@ -191,17 +178,13 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 
@@ -232,17 +215,13 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 
@@ -273,17 +252,13 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 
@@ -314,22 +289,18 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
             favoritesStoreProvider.overrideWith(
-              () => _MockFavoritesStore(
-                {RepositoryId(mockRepoDetail.id.value): mockRepoDetail},
-              ),
+              () => _MockFavoritesStore({
+                RepositoryId(mockRepoDetail.id.value): mockRepoDetail,
+              }),
             ),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 
@@ -362,20 +333,14 @@ void main() {
 
       // When
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
+        WidgetTestHelper.buildTestApp(
+          child: const RepoDetailScreen(repoDetailId: '1296269'),
+          additionalOverrides: [
             repoDetailStoreProvider.overrideWith(
               () => _MockRepoDetailStore(mockRepoDetail),
             ),
-            favoritesStoreProvider.overrideWith(
-              () => _MockFavoritesStore({}),
-            ),
+            favoritesStoreProvider.overrideWith(() => _MockFavoritesStore({})),
           ],
-          child: WidgetTestHelper.buildTestApp(
-            child: const MaterialApp(
-              home: RepoDetailScreen(repoDetailId: '1296269'),
-            ),
-          ),
         ),
       );
 

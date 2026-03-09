@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
+import 'package:reeepo/features/repo_detail/store/repo_detail_store.dart';
 
 void main() {
   group('RepoDetailStore', () {

@@ -1,29 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/favorites/view/favorites_screen.dart';
 import 'package:reeepo/features/favorites/widgets/favorites_empty.dart';
 
-import '../../../helpers/fake/fake_shared_preferences.dart';
 import '../../../widget_test_helper.dart';
 
-Widget _buildFavoritesScreenWithEmptyState(
-  ScrollController scrollController,
-) {
-  final fakeSharedPreferences = FakeSharedPreferences();
-
-  return ProviderScope(
-    overrides: [
-      sharedPreferencesProvider.overrideWithValue(fakeSharedPreferences),
-    ],
-    child: WidgetTestHelper.buildTestApp(
-      child: MaterialApp(
-        home: FavoritesScreen(scrollController: scrollController),
-      ),
-    ),
+Widget _buildFavoritesScreenWithEmptyState(ScrollController scrollController) {
+  return WidgetTestHelper.buildTestApp(
+    child: FavoritesScreen(scrollController: scrollController),
   );
 }
 
@@ -143,7 +129,6 @@ void main() {
       scrollController.dispose();
     });
 
-
     testWidgets('FavoritesScreen SliverAppBar is floating', (
       WidgetTester tester,
     ) async {
@@ -180,7 +165,6 @@ void main() {
       expect(appBar.backgroundColor, Colors.transparent);
       scrollController.dispose();
     });
-
 
     testWidgets('FavoritesScreen uses correct model type', (
       WidgetTester tester,

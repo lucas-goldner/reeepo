@@ -6,10 +6,7 @@ import 'package:reeepo/core/http/model/http_method.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 
 class RepoDetailAPIRequest extends ApiRequest<RepoDetail> {
-  RepoDetailAPIRequest({
-    required this.owner,
-    required this.repo,
-  });
+  RepoDetailAPIRequest({required this.owner, required this.repo});
 
   final String owner;
   final String repo;

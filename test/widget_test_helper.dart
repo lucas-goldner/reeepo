@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/application/shared_preferences_provider.dart';
+import 'package:reeepo/core/theme/theme.dart';
 import 'package:reeepo/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,13 +17,13 @@ class WidgetTestHelper {
 
   static Widget buildTestApp({
     required Widget child,
-    SharedPreferences? prefs,
+    List<dynamic>? additionalOverrides,
   }) {
     _initializeTestEnvironment();
 
-    final mockPrefs = prefs ?? FakeSharedPreferences();
     final overrides = <dynamic>[
-      sharedPreferencesProvider.overrideWithValue(mockPrefs),
+      sharedPreferencesProvider.overrideWithValue(FakeSharedPreferences()),
+      if (additionalOverrides != null) ...additionalOverrides,
     ];
 
     return ProviderScope(
@@ -34,6 +35,7 @@ class WidgetTestHelper {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
+        theme: AppTheme.lightTheme,
         home: child,
       ),
     );

@@ -10,7 +10,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: const ColorScheme.light(primary: _primaryColor),
-      extensions: [GradientThemeExtension(AppGradients.primaryGradient)],
+      extensions: [GradientThemeExtension.light()],
     );
   }
 
@@ -19,39 +19,8 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: const ColorScheme.dark(primary: _primaryColor),
-      extensions: [GradientThemeExtension(AppGradients.darkPrimaryGradient)],
+      extensions: [GradientThemeExtension.dark()],
     );
-  }
-}
-
-class GradientThemeExtension extends ThemeExtension<GradientThemeExtension> {
-  GradientThemeExtension(this.primaryGradient);
-
-  final LinearGradient primaryGradient;
-
-  @override
-  ThemeExtension<GradientThemeExtension> copyWith({
-    LinearGradient? primaryGradient,
-  }) {
-    return GradientThemeExtension(primaryGradient ?? this.primaryGradient);
-  }
-
-  @override
-  ThemeExtension<GradientThemeExtension> lerp(
-    ThemeExtension<GradientThemeExtension>? other,
-    double t,
-  ) {
-    if (other is! GradientThemeExtension) {
-      return this;
-    }
-    return this;
-  }
-}
-
-extension AppGradientExtension on ThemeData {
-  LinearGradient get primaryGradient {
-    return extension<GradientThemeExtension>()?.primaryGradient ??
-        AppGradients.primaryGradient;
   }
 }
 

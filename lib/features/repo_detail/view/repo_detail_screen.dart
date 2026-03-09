@@ -3,17 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/model/repository.dart';
-import 'package:reeepo/core/store/favorites_store.dart';
-import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/core/store/repositories_store.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/core/widgets/shimmer_box.dart';
+import 'package:reeepo/features/favorites/store/favorites_store.dart';
 import 'package:reeepo/features/favorites/viewmodel/favorites_view_model.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
+import 'package:reeepo/features/repo_detail/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/viewmodel/repo_detail_view_model.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
 import 'package:reeepo/features/repo_detail/widgets/repo_avatar.dart';
@@ -89,7 +88,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                             borderRadius: Sizes.size8,
                           )
                         : Text(
-                            repoDetails?.fullName ?? 'Repository',
+                            repoDetails?.fullName ?? context.l10n.repository,
                             style: context.textTheme.titleMedium.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -142,7 +141,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                     : repoDetails == null
                     ? Center(
                         child: Text(
-                          'Failed to load repository details',
+                          context.l10n.failedToLoadDetails,
                           style: context.textTheme.bodyMedium,
                         ),
                       )
@@ -154,7 +153,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                           Spacings.vBox16,
                           // Repository name
                           Text(
-                            repoDetails.fullName ?? 'Repository',
+                            repoDetails.fullName ?? context.l10n.repository,
                             style: context.textTheme.headlineMedium.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -164,14 +163,14 @@ class RepoDetailScreen extends HookConsumerWidget {
                           Spacings.vBox4,
                           // Owner
                           Text(
-                            repoDetails.ownerName ?? 'Unknown Owner',
+                            repoDetails.ownerName ?? context.l10n.unknownOwner,
                             style: context.textTheme.bodyMedium,
                           ),
                           Spacings.vBox32,
 
                           // Description Section
                           Text(
-                            'About',
+                            context.l10n.about,
                             style: context.textTheme.titleLarge.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -195,7 +194,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                             ),
                             child: Text(
                               repoDetails.description ??
-                                  'No description available',
+                                  context.l10n.noDescriptionAvailable,
                               style: context.textTheme.bodyMedium,
                             ),
                           ),
@@ -203,7 +202,7 @@ class RepoDetailScreen extends HookConsumerWidget {
 
                           // Stats Section
                           Text(
-                            'Repository Stats',
+                            context.l10n.repositoryStats,
                             style: context.textTheme.titleLarge.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -214,7 +213,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                               Expanded(
                                 child: StatCard(
                                   icon: Icons.star,
-                                  label: 'Stars',
+                                  label: context.l10n.stars,
                                   value:
                                       (repoDetails.starsCount ?? 0).formatted,
                                   color: Colors.amber,
@@ -224,7 +223,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                               Expanded(
                                 child: StatCard(
                                   icon: Icons.call_split,
-                                  label: 'Forks',
+                                  label: context.l10n.forks,
                                   value:
                                       (repoDetails.forksCount ?? 0).formatted,
                                   color: Colors.blue,
@@ -238,7 +237,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                               Expanded(
                                 child: StatCard(
                                   icon: Icons.people,
-                                  label: 'Subscribers',
+                                  label: context.l10n.subscribers,
                                   value: (repoDetails.subscribersCount ?? 0)
                                       .formatted,
                                   color: Colors.green,
@@ -250,7 +249,7 @@ class RepoDetailScreen extends HookConsumerWidget {
 
                           // Language & License Section
                           Text(
-                            'Details',
+                            context.l10n.details,
                             style: context.textTheme.titleLarge.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -258,14 +257,18 @@ class RepoDetailScreen extends HookConsumerWidget {
                           Spacings.vBox12,
                           DetailItem(
                             icon: Icons.code,
-                            label: 'Language',
-                            value: repoDetails.language ?? 'Not specified',
+                            label: context.l10n.language,
+                            value:
+                                repoDetails.language ??
+                                context.l10n.notSpecified,
                           ),
                           Spacings.vBox16,
                           DetailItem(
                             icon: Icons.description,
-                            label: 'License',
-                            value: repoDetails.licenseName ?? 'Not specified',
+                            label: context.l10n.license,
+                            value:
+                                repoDetails.licenseName ??
+                                context.l10n.notSpecified,
                           ),
                           Spacings.vBox40,
                           SizedBox(height: bottomPadding),

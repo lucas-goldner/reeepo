@@ -1,6 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/model/repository.dart';
-import 'package:reeepo/core/store/favorites_store.dart';
+import 'package:reeepo/features/favorites/store/favorites_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 
 final repoDetailStoreProvider =

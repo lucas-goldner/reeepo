@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
 import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/core/model/repository.dart';
-import 'package:reeepo/core/store/favorites_store.dart';
 import 'package:reeepo/features/favorites/facade/favorites_facade.dart';
+import 'package:reeepo/features/favorites/store/favorites_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
+
 import '../../../helpers/fake/fake_shared_preferences.dart';
 
 final _refProvider = Provider((ref) => ref);

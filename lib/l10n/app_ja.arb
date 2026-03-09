@@ -1,4 +1,19 @@
 {
   "searchRepositories": "リポジトリを検索",
-  "searchHint": "リポジトリを検索..."
+  "searchHint": "リポジトリを検索...",
+  "favorites": "お気に入り",
+  "noFavoritesYet": "お気に入りがまだありません",
+  "repository": "リポジトリ",
+  "unknownOwner": "不明な所有者",
+  "failedToLoadDetails": "リポジトリの詳細の読み込みに失敗しました",
+  "noDescriptionAvailable": "説明はありません",
+  "about": "について",
+  "repositoryStats": "リポジトリの統計",
+  "details": "詳細",
+  "stars": "スター",
+  "forks": "フォーク",
+  "subscribers": "購読者",
+  "language": "言語",
+  "license": "ライセンス",
+  "notSpecified": "指定なし"
 }

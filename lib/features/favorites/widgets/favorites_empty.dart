@@ -14,7 +14,7 @@ class FavoritesEmpty extends StatelessWidget {
           Icon(Icons.star, size: Sizes.size64, color: Colors.grey[400]),
           Spacings.vBox16,
           Text(
-            'No favorites yet',
+            context.l10n.noFavoritesYet,
             style: context.textTheme.headlineSmall,
           ),
         ],

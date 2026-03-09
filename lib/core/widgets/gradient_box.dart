@@ -27,7 +27,7 @@ class GradientBox extends StatelessWidget {
       margin: margin,
       padding: padding,
       decoration: BoxDecoration(
-        gradient: context.primaryGradient,
+        gradient: context.gradients.primaryGradient,
         borderRadius: borderRadius as BorderRadius,
       ),
       child: child,
