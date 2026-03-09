@@ -24,8 +24,10 @@ class FavoritesNavigator extends StatelessWidget {
             final repoDetailId = settings.arguments as String?;
             if (repoDetailId != null) {
               return MaterialPageRoute(
-                builder: (context) =>
-                    RepoDetailScreen(repoDetailId: repoDetailId),
+                builder: (context) => RepoDetailScreen(
+                  repoDetailId: repoDetailId,
+                  onFavoriteDelete: popToRoot,
+                ),
               );
             }
             return MaterialPageRoute(

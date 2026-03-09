@@ -22,11 +22,16 @@ import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
 part 'repo_detail_screen.shimmer.dart';
 
 class RepoDetailScreen extends HookConsumerWidget {
-  const RepoDetailScreen({required this.repoDetailId, super.key});
+  const RepoDetailScreen({
+    required this.repoDetailId,
+    this.onFavoriteDelete,
+    super.key,
+  });
 
   static const routeName = '/detail';
 
   final String repoDetailId;
+  final VoidCallback? onFavoriteDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,7 +84,6 @@ class RepoDetailScreen extends HookConsumerWidget {
                   // Full Name
                   Expanded(
                     child: loading
-                        // ignore: dead_code
                         ? const ShimmerBox(
                             height: Sizes.size20,
                             borderRadius: Sizes.size8,
@@ -100,6 +104,7 @@ class RepoDetailScreen extends HookConsumerWidget {
                         ref
                             .read(favoritesViewModelProvider.notifier)
                             .removeFavorite(RepositoryId(repoDetailId));
+                        onFavoriteDelete?.call();
                       } else if (repoDetails != null) {
                         ref
                             .read(favoritesViewModelProvider.notifier)
@@ -133,7 +138,6 @@ class RepoDetailScreen extends HookConsumerWidget {
                   vertical: Sizes.size24,
                 ),
                 child: loading
-                    // ignore: dead_code
                     ? const _RepoDetailShimmer()
                     : repoDetails == null
                     ? Center(
