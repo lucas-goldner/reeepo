@@ -76,77 +76,83 @@ class _CustomBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: Spacings.insetsH80.copyWith(bottom: Sizes.size40),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Sizes.size40),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 40,
-            offset: const Offset(0, 20),
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: Sizes.size40),
+        child: Container(
+          width: 140,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Sizes.size40),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 40,
+                offset: const Offset(0, 20),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(Sizes.size40),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.7),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white.withValues(alpha: 0.3),
-                  Colors.white.withValues(alpha: 0.15),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(Sizes.size40),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.2),
-              ),
-            ),
-            child: SizedBox(
-              height: Sizes.size60,
-              child: AnimatedBuilder(
-                animation: animation,
-                builder: (context, child) => Stack(
-                  children: [
-                    _GooeyHighlight(
-                      currentIndex: currentIndex,
-                      previousIndex: previousIndex,
-                      animation: animation,
-                      tabCount: 2,
-                    ),
-                    Row(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(Sizes.size40),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.7),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Colors.white.withValues(alpha: 0.3),
+                      Colors.white.withValues(alpha: 0.15),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(Sizes.size40),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: SizedBox(
+                  height: Sizes.size60,
+                  child: AnimatedBuilder(
+                    animation: animation,
+                    builder: (context, child) => Stack(
                       children: [
-                        _SelectedIconItem(
-                          icon: Icons.search,
-                          isVisible: currentIndex == 0,
+                        _GooeyHighlight(
+                          currentIndex: currentIndex,
+                          previousIndex: previousIndex,
+                          animation: animation,
+                          tabCount: 2,
                         ),
-                        _SelectedIconItem(
-                          icon: Icons.favorite,
-                          isVisible: currentIndex == 1,
+                        Row(
+                          children: [
+                            _SelectedIconItem(
+                              icon: Icons.search,
+                              isVisible: currentIndex == 0,
+                            ),
+                            _SelectedIconItem(
+                              icon: Icons.favorite,
+                              isVisible: currentIndex == 1,
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            _BottomBarItem(
+                              icon: Icons.search_outlined,
+                              isVisible: currentIndex != 0,
+                              onTap: () => onTap(0),
+                            ),
+                            _BottomBarItem(
+                              icon: Icons.favorite_outline,
+                              isVisible: currentIndex != 1,
+                              onTap: () => onTap(1),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                    Row(
-                      children: [
-                        _BottomBarItem(
-                          icon: Icons.search_outlined,
-                          isVisible: currentIndex != 0,
-                          onTap: () => onTap(0),
-                        ),
-                        _BottomBarItem(
-                          icon: Icons.favorite_outline,
-                          isVisible: currentIndex != 1,
-                          onTap: () => onTap(1),
-                        ),
-                      ],
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -175,14 +181,13 @@ class _GooeyHighlight extends StatelessWidget {
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) {
-        final screenWidth =
-            MediaQuery.of(context).size.width - (Sizes.size80 * 2);
-        final itemWidth = screenWidth / tabCount;
+        const barWidth = 140.0;
+        final itemWidth = barWidth / tabCount;
+        const offset = 1.0;
 
-        final startPosition =
-            previousIndex * itemWidth + (itemWidth - Sizes.size48) / 2;
-        final endPosition =
-            currentIndex * itemWidth + (itemWidth - Sizes.size48) / 2;
+        // Calculate the center position of each tab
+        final startCenter = previousIndex * itemWidth + itemWidth / 2 - offset;
+        final endCenter = currentIndex * itemWidth + itemWidth / 2 - offset;
 
         final clampedAnimation = Tween<double>(
           begin: 0,
@@ -191,9 +196,9 @@ class _GooeyHighlight extends StatelessWidget {
 
         final animValue = clampedAnimation.value.clamp(0.0, 1.0);
 
-        final currentPosition = Tween<double>(
-          begin: startPosition,
-          end: endPosition,
+        final currentCenter = Tween<double>(
+          begin: startCenter,
+          end: endCenter,
         ).evaluate(clampedAnimation);
 
         final stretchRadius = Tween<double>(begin: 24, end: 48).evaluate(
@@ -213,14 +218,14 @@ class _GooeyHighlight extends StatelessWidget {
         final currentRadius = animValue < 0.4
             ? stretchRadius
             : animValue > 0.6
-                ? normalRadius
-                : 48.0;
+            ? normalRadius
+            : 48.0;
 
         // Stretch horizontally for gooey effect, keep height constant
         final containerWidth = currentRadius * 2;
 
         return Positioned(
-          left: currentPosition - (containerWidth - Sizes.size48) / 2,
+          left: currentCenter - containerWidth / 2,
           top: (Sizes.size60 - Sizes.size48) / 2,
           child: Container(
             width: containerWidth,
