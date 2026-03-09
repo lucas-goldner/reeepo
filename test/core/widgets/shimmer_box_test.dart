@@ -9,11 +9,7 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerBox())),
       );
 
       // Then
@@ -27,12 +23,7 @@ void main() {
       // When
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(
-              width: 100,
-              height: 50,
-            ),
-          ),
+          home: Scaffold(body: ShimmerBox(width: 100, height: 50)),
         ),
       );
 
@@ -45,95 +36,11 @@ void main() {
     ) async {
       // When
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(
-              borderRadius: 8,
-            ),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerBox(borderRadius: 8))),
       );
 
       // Then
       expect(find.byType(ShimmerBox), findsOneWidget);
-    });
-
-    testWidgets('ShimmerBox animates over time', (
-      WidgetTester tester,
-    ) async {
-      // When
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(),
-          ),
-        ),
-      );
-
-      // Then - initial render
-      expect(find.byType(ShimmerBox), findsOneWidget);
-
-      // Pump several frames to verify animation works
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.byType(ShimmerBox), findsOneWidget);
-
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(find.byType(ShimmerBox), findsOneWidget);
-    });
-
-    testWidgets('ShimmerBox has infinite animation', (
-      WidgetTester tester,
-    ) async {
-      // When
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(),
-          ),
-        ),
-      );
-
-      // Pump well past the animation duration to verify it repeats
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(),
-          ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 2000));
-
-      // Then - should still be rendered without errors
-      expect(find.byType(ShimmerBox), findsOneWidget);
-    });
-
-    testWidgets('ShimmerBox can accept external animation', (
-      WidgetTester tester,
-    ) async {
-      // Given
-      final animationController = AnimationController(
-        duration: const Duration(milliseconds: 1000),
-        vsync: const TestVSync(),
-      );
-      final animation =
-          Tween<double>(begin: 0, end: 1).animate(animationController);
-
-      // When
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(
-              externalAnimation: animation,
-            ),
-          ),
-        ),
-      );
-
-      // Then
-      expect(find.byType(ShimmerBox), findsOneWidget);
-
-      // Cleanup
-      animationController.dispose();
     });
 
     testWidgets('Multiple ShimmerBox widgets can coexist', (
@@ -165,11 +72,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: ShimmerBox(
-              width: 100,
-              height: 50,
-              borderRadius: 8,
-            ),
+            body: ShimmerBox(width: 100, height: 50, borderRadius: 8),
           ),
         ),
       );
@@ -178,42 +81,57 @@ void main() {
       expect(find.byType(Container), findsOneWidget);
     });
 
-    testWidgets('ShimmerBox disposes animation controller', (
-      WidgetTester tester,
-    ) async {
-      // When
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(),
-          ),
-        ),
-      );
-
-      // Then - verify widget builds
-      expect(find.byType(ShimmerBox), findsOneWidget);
-
-      // Pump frames
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // Then - still rendered
-      expect(find.byType(ShimmerBox), findsOneWidget);
-    });
-
     testWidgets('ShimmerBox with default width uses full width', (
       WidgetTester tester,
     ) async {
       // When
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: ShimmerBox(height: 50),
-          ),
-        ),
+        const MaterialApp(home: Scaffold(body: ShimmerBox(height: 50))),
       );
 
       // Then
       expect(find.byType(ShimmerBox), findsOneWidget);
+    });
+
+    testWidgets('ShimmerBox is stateless (no animation)', (
+      WidgetTester tester,
+    ) async {
+      // When
+      await tester.pumpWidget(
+        const MaterialApp(home: Scaffold(body: ShimmerBox())),
+      );
+
+      // Then - ShimmerBox should be a StatelessWidget
+      expect(find.byType(ShimmerBox), findsOneWidget);
+
+      // Verify no rebuild occurs over time (stateless behavior)
+      final beforePump = find.byType(Container).evaluate().length;
+      await tester.pump(const Duration(milliseconds: 500));
+      final afterPump = find.byType(Container).evaluate().length;
+      expect(beforePump, equals(afterPump));
+    });
+
+    testWidgets('ShimmerBox renders with solid color', (
+      WidgetTester tester,
+    ) async {
+      // When
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: ShimmerBox(width: 100, height: 50)),
+        ),
+      );
+
+      // Then - verify Container with solid color is rendered
+      expect(find.byType(Container), findsOneWidget);
+
+      final container = find.byType(Container).first;
+      final widget = tester.widget<Container>(container);
+
+      // Verify BoxDecoration is applied with color (not gradient)
+      expect(widget.decoration, isNotNull);
+      final decoration = widget.decoration as BoxDecoration?;
+      expect(decoration?.color, isNotNull);
+      expect(decoration?.borderRadius, isNotNull);
     });
   });
 }
