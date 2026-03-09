@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/core/flavors.dart';
+import 'package:reeepo/core/model/app_init_deps.dart';
 import 'package:reeepo/core/theme/theme.dart';
 import 'package:reeepo/core/view/root_screen.dart';
 import 'package:reeepo/l10n/app_localizations.dart';
@@ -13,7 +14,7 @@ void main() {
   Flavor.setEnvironment(appFlavor ?? Configs.dev.flavor);
   WidgetsFlutterBinding.ensureInitialized();
   WidgetsBinding.instance.deferFirstFrame();
-  runApp(const ProviderScope(child: ReeepoApp()));
+  runApp(const ReeepoApp());
 }
 
 class ReeepoApp extends ConsumerStatefulWidget {
@@ -24,7 +25,7 @@ class ReeepoApp extends ConsumerStatefulWidget {
 }
 
 class _ReeepoAppState extends ConsumerState<ReeepoApp> {
-  Future<SharedPreferences>? _appLoader;
+  Future<AppInitDeps>? _appLoader;
 
   @override
   void didChangeDependencies() {
@@ -32,26 +33,23 @@ class _ReeepoAppState extends ConsumerState<ReeepoApp> {
     _appLoader ??= _loadApp(ref);
   }
 
-  Future<SharedPreferences> _loadApp(WidgetRef ref) async {
+  Future<AppInitDeps> _loadApp(WidgetRef ref) async {
     final sharedPreferences = await SharedPreferences.getInstance();
-    return sharedPreferences;
+    return AppInitDeps(sharedPreferences: sharedPreferences);
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<SharedPreferences>(
+  Widget build(BuildContext context) => FutureBuilder<AppInitDeps>(
     future: _appLoader,
     builder: (context, snapshot) {
       if (snapshot.connectionState == ConnectionState.done) {
-        if (!WidgetsBinding.instance.firstFrameRasterized) {
-          WidgetsBinding.instance.allowFirstFrame();
-        }
-
         return ProviderScope(
           overrides: [
-            sharedPreferencesProvider.overrideWithValue(snapshot.requireData),
+            sharedPreferencesProvider.overrideWithValue(
+              snapshot.requireData.sharedPreferences,
+            ),
           ],
           child: MaterialApp(
-            restorationScopeId: 'japanana',
             debugShowCheckedModeBanner:
                 Flavor.getCurrentEnvironment == Configs.dev.flavor,
             title: 'Reeepo',

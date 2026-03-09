@@ -1,100 +1,100 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import 'package:reeepo/core/controllers/bottom_bar_controller.dart';
+import 'package:reeepo/core/viewmodel/root_view_model.dart';
 import 'package:reeepo/core/widgets/bottom_bar.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/features/favorites/navigation/favorites_navigator.dart';
 import 'package:reeepo/features/search/navigation/search_navigator.dart';
 
-class RootScreen extends StatefulWidget {
+class RootScreen extends HookConsumerWidget {
   const RootScreen({super.key});
 
   @override
-  State<RootScreen> createState() => _RootScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(rootViewModelProvider);
+    final bottomBarController = useMemoized(BottomBarController.new);
+    final searchScrollController = useMemoized(ScrollController.new);
+    final favoritesScrollController = useMemoized(ScrollController.new);
 
-class _RootScreenState extends State<RootScreen> {
-  late final BottomBarController _bottomBarController;
-  late final ScrollController _searchScrollController;
-  late final ScrollController _favoritesScrollController;
+    // Initialize favorites and allow first frame when done
+    useEffect(() {
+      scheduleMicrotask(() {
+        ref.read(rootViewModelProvider.notifier).initState().then((_) {
+          if (!WidgetsBinding.instance.firstFrameRasterized) {
+            WidgetsBinding.instance.allowFirstFrame();
+          }
+        });
+      });
+      return null;
+    }, []);
 
-  @override
-  void initState() {
-    super.initState();
-    _bottomBarController = BottomBarController();
-    _searchScrollController = ScrollController();
-    _favoritesScrollController = ScrollController();
-  }
-
-  @override
-  void dispose() {
-    _bottomBarController.dispose();
-    _searchScrollController.dispose();
-    _favoritesScrollController.dispose();
-    super.dispose();
-  }
-
-  Widget _buildTabNavigator(int index) {
-    switch (index) {
-      case 0:
-        return SearchNavigator(
-          scrollController: _searchScrollController,
-          navigatorKey: _bottomBarController.navigatorKey(BottomTab.search)!,
-        );
-      case 1:
-        return FavoritesNavigator(scrollController: _favoritesScrollController);
-      default:
-        throw Exception('Invalid index: $index');
-    }
-  }
-
-  void _resetTabToRoot(int tabIndex) {
-    switch (tabIndex) {
-      case 0:
-        // Search tab - pop to root and scroll to top
-        SearchNavigator.popToRoot(
-          _bottomBarController.navigatorKey(BottomTab.search),
-        );
-        if (_searchScrollController.hasClients &&
-            _searchScrollController.offset > 0) {
-          _searchScrollController.animateTo(
-            0,
-            duration: const Duration(milliseconds: 500),
-            curve: Curves.easeInOut,
+    Widget buildTabNavigator(int index) {
+      switch (index) {
+        case 0:
+          return SearchNavigator(
+            scrollController: searchScrollController,
+            navigatorKey: bottomBarController.navigatorKey(BottomTab.search)!,
           );
-        }
-      case 1:
-        // Favorites tab - pop to root and scroll to top
-        FavoritesNavigator.popToRoot();
-        if (_favoritesScrollController.hasClients) {
-          _favoritesScrollController.animateTo(
-            0,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOut,
+        case 1:
+          return FavoritesNavigator(
+            scrollController: favoritesScrollController,
           );
-        }
+        default:
+          throw Exception('Invalid index: $index');
+      }
     }
-  }
 
-  void _onOtherTabSelected(int index) {
-    _bottomBarController.setTabByIndex(index);
-  }
+    void resetTabToRoot(int tabIndex) {
+      switch (tabIndex) {
+        case 0:
+          // Search tab - pop to root and scroll to top
+          SearchNavigator.popToRoot(
+            bottomBarController.navigatorKey(BottomTab.search),
+          );
+          if (searchScrollController.hasClients &&
+              searchScrollController.offset > 0) {
+            searchScrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 500),
+              curve: Curves.easeInOut,
+            );
+          }
+        case 1:
+          // Favorites tab - pop to root and scroll to top
+          FavoritesNavigator.popToRoot();
+          if (favoritesScrollController.hasClients) {
+            favoritesScrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          }
+      }
+    }
 
-  @override
-  Widget build(BuildContext context) {
+    void onOtherTabSelected(int index) {
+      bottomBarController.setTabByIndex(index);
+    }
+
     return ListenableBuilder(
-      listenable: _bottomBarController,
+      listenable: bottomBarController,
       builder: (context, child) {
         final body = IndexedStack(
-          index: _bottomBarController.currentIndex,
-          children: [_buildTabNavigator(0), _buildTabNavigator(1)],
+          index: bottomBarController.currentIndex,
+          children: [buildTabNavigator(0), buildTabNavigator(1)],
         );
 
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, result) async {
             if (!didPop) {
-              final shouldPop = await _bottomBarController.onWillPop();
+              final shouldPop = await bottomBarController.onWillPop();
               if (shouldPop && context.mounted) {
                 Navigator.of(context).pop();
               }
@@ -112,13 +112,13 @@ class _RootScreenState extends State<RootScreen> {
                     left: Sizes.size0,
                     right: Sizes.size0,
                     child: BottomBar(
-                      currentIndex: _bottomBarController.currentIndex,
+                      currentIndex: bottomBarController.currentIndex,
                       onTap: (index) {
-                        if (index == _bottomBarController.currentIndex) {
+                        if (index == bottomBarController.currentIndex) {
                           // Tapped on already selected tab - reset to root
-                          _resetTabToRoot(index);
+                          resetTabToRoot(index);
                         } else {
-                          _onOtherTabSelected(index);
+                          onOtherTabSelected(index);
                         }
                       },
                     ),

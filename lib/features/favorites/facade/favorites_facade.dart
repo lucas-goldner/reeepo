@@ -1,25 +1,26 @@
 import 'dart:convert';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+
 import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/core/model/repository.dart';
+import 'package:reeepo/core/model/shared_prefs_keys.dart';
 import 'package:reeepo/core/store/favorites_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
-
-const String _favoritesKey = 'favorites';
 
 class FavoritesFacade {
   static Future<void> fetch({required Ref ref}) async {
     final sharedPreferences = ref.read(sharedPreferencesProvider);
-    final favoritesJson = sharedPreferences.getString(_favoritesKey);
+    final favoritesJson = sharedPreferences.getString(
+      SharedPrefsKey.favorites.value,
+    );
 
     if (favoritesJson == null) {
       return;
     }
 
     try {
-      final decoded =
-          jsonDecode(favoritesJson) as Map<String, dynamic>;
+      final decoded = jsonDecode(favoritesJson) as Map<String, dynamic>;
       final favorites = <RepositoryId, RepoDetail>{};
 
       for (final entry in decoded.entries) {
@@ -67,6 +68,9 @@ class FavoritesFacade {
     }
 
     final favoritesJson = jsonEncode(favoritesMap);
-    await sharedPreferences.setString(_favoritesKey, favoritesJson);
+    await sharedPreferences.setString(
+      SharedPrefsKey.favorites.value,
+      favoritesJson,
+    );
   }
 }
