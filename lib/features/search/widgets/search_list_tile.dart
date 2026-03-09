@@ -5,13 +5,16 @@ import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/shimmer_box.dart';
 
 sealed class SearchListTile extends StatelessWidget {
-
   factory SearchListTile({
     required Repository repository,
     VoidCallback? onTap,
     Key? key,
   }) {
-    return _SearchListTileDefault(repository: repository, onTap: onTap, key: key);
+    return _SearchListTileDefault(
+      repository: repository,
+      onTap: onTap,
+      key: key,
+    );
   }
   const SearchListTile._({required super.key});
 
@@ -167,10 +170,7 @@ class _SearchListTileShimmer extends SearchListTile {
                     ShimmerBox(height: Sizes.size12),
                     Spacings.vBox4,
                     // Description shimmer line 2
-                    ShimmerBox(
-                      width: Sizes.size200,
-                      height: Sizes.size12,
-                    ),
+                    ShimmerBox(width: Sizes.size200, height: Sizes.size12),
                   ],
                 ),
               ),

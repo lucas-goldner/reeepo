@@ -81,7 +81,11 @@ class SearchScreen extends HookConsumerWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.search, size: Sizes.size64, color: Colors.grey[400]),
+                      Icon(
+                        Icons.search,
+                        size: Sizes.size64,
+                        color: Colors.grey[400],
+                      ),
                       Spacings.vBox16,
                       Text(
                         context.l10n.searchRepositories,
