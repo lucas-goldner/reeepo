@@ -29,8 +29,15 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  patrol: ^4.3.0
   very_good_analysis: ^6.0.0
 
 flutter:
   uses-material-design: true
   generate: true
+
+patrol:
+  app_name: reeepo
+  android:
+    package_name: com.example.reeepo
+    flavor: dev
