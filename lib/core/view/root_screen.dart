@@ -103,6 +103,7 @@ class RootScreen extends HookConsumerWidget {
           child: GradientBox(
             child: Scaffold(
               extendBodyBehindAppBar: true,
+              resizeToAvoidBottomInset: false,
               backgroundColor: Colors.transparent,
               body: Stack(
                 children: [
