@@ -580,84 +580,46 @@ flutter test
 
 ### Planned Features
 
-1. **Form Data Request Support**
-   - Implement `FormRequest` for multipart uploads
-   - Support file uploads to GitHub API
-
-2. **API Authorization**
+1. **API Authorization**
    - Handle token refresh on 401 errors
    - Support GitHub OAuth authentication
    - Implement custom `Authorizer` interface
 
-3. **Android Icons**
+2. **Android Icons**
    - Add monochrome icon support for Material You
    - Support themed app icons
 
-4. **Additional Search Filters**
+3. **Additional Search Filters**
    - Filter by language, stars, forks
    - Filter by creation/update date range
 
-5. **Repository Statistics**
+4. **Repository Statistics**
    - Display contributor graphs
    - Show commit history timeline
 
-6. **Advanced Caching**
+5. **Advanced Caching**
    - Implement offline mode
    - Add cache expiration policies
 
-7. **Comprehensive Error Handling**
+6. **Comprehensive Error Handling**
    - Structured error propagation to ViewModels
    - Localized error messages in UI
    - Implement error reason tracking in ViewPhase
 
+7. **Keyboard Dismissal on Search Screen**
+   - Dismiss keyboard when scrolling down the list
+   - Improve UX by auto-hiding keyboard during navigation
+   - Implement custom scroll behavior with keyboard listener
+
+8. **Debug Screen for Development**
+   - Create dedicated debug screen for development tools
+   - Display app configuration and feature flags
+   - Include network request inspector and local storage viewer
+   - Add quick actions for testing state transitions
+
 For detailed enhancement proposals, see below.
 
-### Form Data Request Support
-
-For requests that need to send form data (multipart/form-data), implement a `FormRequest` interface:
-
-```dart
-// lib/core/http/model/form_request.dart
-abstract class FormRequest implements ApiRequest<dynamic> {
-  Map<String, String> get formData;
-}
-
-// Example usage
-class UploadFileRequest extends FormRequest {
-  @override
-  String get path => '/upload';
-
-  @override
-  HttpMethod get method => HttpMethod.post;
-
-  @override
-  Map<String, String> get formData => {
-    'username': 'john',
-    'password': 'secret',
-  };
-
-  @override
-  dynamic parse(http.Response response) => response.body;
-
-  // ... other required properties
-}
-```
-
-Then update `ApiClientImpl._getBody()` to handle form data:
-
-```dart
-String _getBody(ApiRequest<dynamic> request) {
-  if (request is FormRequest) {
-    return request.formData.toString();
-  }
-  if (request.data.isEmpty) {
-    return '';
-  }
-  return jsonEncode(request.data);
-}
-```
-
-### API Client Authorization Support
+### API Authorization
 
 When authorization becomes important (e.g., handling token refresh on 401 errors), implement custom authorization logic:
 
@@ -951,99 +913,3 @@ For issues, questions, or suggestions:
 2. Review code comments and examples in `lib/`
 3. Consult Flutter and Riverpod official documentation
 4. Create detailed issue reports with reproduction steps
-
-## Future Enhancements
-
-### Form Data Request Support
-
-For requests that need to send form data (multipart/form-data), implement a `FormRequest` interface:
-
-```dart
-// lib/core/http/model/form_request.dart
-abstract class FormRequest implements ApiRequest<dynamic> {
-  Map<String, String> get formData;
-}
-
-// Example usage
-class UploadFileRequest extends FormRequest {
-  @override
-  String get path => '/upload';
-
-  @override
-  HttpMethod get method => HttpMethod.post;
-
-  @override
-  Map<String, String> get formData => {
-    'username': 'john',
-    'password': 'secret',
-  };
-
-  @override
-  dynamic parse(http.Response response) => response.body;
-
-  // ... other required properties
-}
-```
-
-Then update `ApiClientImpl._getBody()` to handle form data:
-
-```dart
-String _getBody(ApiRequest<dynamic> request) {
-  if (request is FormRequest) {
-    return request.formData.toString();
-  }
-  if (request.data.isEmpty) {
-    return '';
-  }
-  return jsonEncode(request.data);
-}
-```
-
-### API Client Authorization Support
-
-When authorization becomes important (e.g., handling token refresh on 401 errors), implement custom authorization logic:
-
-```dart
-// lib/core/http/delegate/authorizer.dart
-abstract interface class Authorizer {
-  bool shouldReauthorizeByRequest(ApiRequest<dynamic> request);
-  bool shouldReauthorizeByException(dynamic error);
-  Future<void> authorize(ApiClient client);
-}
-
-// Example implementation
-class MyAuthorizer implements Authorizer {
-  @override
-  bool shouldReauthorizeByRequest(ApiRequest<dynamic> request) {
-    return request.shouldReauthorize;
-  }
-
-  @override
-  bool shouldReauthorizeByException(dynamic error) {
-    return error.statusCode == 401;
-  }
-
-  @override
-  Future<void> authorize(ApiClient client) async {
-    // Implement token refresh logic here
-  }
-}
-```
-
-Then integrate it into `ApiClientImpl`:
-
-```dart
-// Restore ApiAssistant and ApiCommand classes for error recovery
-// Update ApiClientImpl to use ApiAssistant for request execution with recovery
-// Update api_client_provider.dart to provide the Authorizer implementation
-```
-
-### Android Monochrome Icon Support for Material UI
-
-Currently, the app uses adaptive icons with background and foreground layers. In the future, we can support monochrome icons for Material UI on Android by:
-
-1. Creating monochrome icon assets (PNG format) for each density bucket (mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi)
-2. Placing them in the flavor-specific `mipmap-*` directories
-3. Enabling the `<monochrome>` element in `android/app/src/*/res/mipmap-anydpi-v26/ic_launcher.xml`
-
-This will allow the system to use the monochrome icon in Material You-compatible applications and when the user enables grayscale display options.
