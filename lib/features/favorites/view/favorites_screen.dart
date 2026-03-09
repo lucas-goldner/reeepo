@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/model/repository.dart';
-import 'package:reeepo/core/store/favorites_store.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
+import 'package:reeepo/features/favorites/store/favorites_store.dart';
 import 'package:reeepo/features/favorites/viewmodel/favorites_view_model.dart';
 import 'package:reeepo/features/favorites/widgets/favorites_empty.dart';
 import 'package:reeepo/features/favorites/widgets/favorites_list.dart';
@@ -32,8 +33,8 @@ class FavoritesScreen extends HookConsumerWidget {
       child: CustomScrollView(
         controller: scrollController,
         slivers: [
-          const SliverAppBar(
-            title: Text('Favorites'),
+          SliverAppBar(
+            title: Text(context.l10n.favorites),
             floating: true,
             snap: true,
             backgroundColor: Colors.transparent,

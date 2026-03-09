@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:reeepo/system/foundation/state_transition.dart';
+import 'package:reeepo/core/model/state_transition.dart';
 
 /// Marker interface of view phase.
 abstract interface class ViewPhase {

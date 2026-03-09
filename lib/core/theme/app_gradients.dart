@@ -1,5 +1,37 @@
 import 'package:flutter/material.dart';
 
+class GradientThemeExtension extends ThemeExtension<GradientThemeExtension> {
+  GradientThemeExtension(this.primaryGradient);
+
+  factory GradientThemeExtension.light() {
+    return GradientThemeExtension(AppGradients.primaryGradient);
+  }
+
+  factory GradientThemeExtension.dark() {
+    return GradientThemeExtension(AppGradients.darkPrimaryGradient);
+  }
+
+  final LinearGradient primaryGradient;
+
+  @override
+  ThemeExtension<GradientThemeExtension> copyWith({
+    LinearGradient? primaryGradient,
+  }) {
+    return GradientThemeExtension(primaryGradient ?? this.primaryGradient);
+  }
+
+  @override
+  ThemeExtension<GradientThemeExtension> lerp(
+    ThemeExtension<GradientThemeExtension>? other,
+    double t,
+  ) {
+    if (other is! GradientThemeExtension) {
+      return this;
+    }
+    return this;
+  }
+}
+
 class AppGradients {
   static LinearGradient get primaryGradient {
     return const LinearGradient(

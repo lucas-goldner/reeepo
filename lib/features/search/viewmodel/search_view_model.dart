@@ -1,15 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
+import 'package:reeepo/core/model/view_model_mixin.dart';
 import 'package:reeepo/core/model/view_phase.dart';
-import 'package:reeepo/features/search/facade/fetch_strategy.dart';
 import 'package:reeepo/features/search/facade/search_facade.dart';
-import 'package:reeepo/system/foundation/view_model_mixin.dart';
+import 'package:reeepo/features/search/model/fetch_strategy.dart';
 
-final searchViewModelProvider =
-    NotifierProvider<SearchViewModel, SearchPhase>(
-      SearchViewModel.new,
-    );
+final searchViewModelProvider = NotifierProvider<SearchViewModel, SearchPhase>(
+  SearchViewModel.new,
+);
 
 const _transitions = ViewPhaseTransitionFactory<SearchPhase>();
 

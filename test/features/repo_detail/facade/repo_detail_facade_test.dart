@@ -1,24 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:http/http.dart' as http;
-
 import 'package:reeepo/core/application/api_client_provider.dart';
 import 'package:reeepo/core/http/client/api_client_impl.dart';
-import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/facade/repo_detail_facade.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
+import 'package:reeepo/features/repo_detail/store/repo_detail_store.dart';
+
 import '../../../helpers/fake/fake_http_client.dart';
 
 // Test helper provider to call the facade
 final _testFetchRepoDetailProvider =
     FutureProvider.family<void, (String, String)>((ref, params) async {
-  final (owner, repo) = params;
-  await RepoDetailFacade.fetchRepoDetail(
-    ref: ref,
-    owner: owner,
-    repo: repo,
-  );
-});
+      final (owner, repo) = params;
+      await RepoDetailFacade.fetchRepoDetail(
+        ref: ref,
+        owner: owner,
+        repo: repo,
+      );
+    });
 
 void main() {
   group('RepoDetailFacade', () {
@@ -39,12 +39,10 @@ void main() {
       );
     });
 
-    test(
-      'Given owner and repo name, when fetchRepoDetail is called, '
-      'then fetches repository from API and stores it',
-      () async {
-        // Given
-        const responseJson = '''
+    test('Given owner and repo name, when fetchRepoDetail is called, '
+        'then fetches repository from API and stores it', () async {
+      // Given
+      const responseJson = '''
 {
   "id": 1296269,
   "name": "Hello-World",
@@ -65,29 +63,26 @@ void main() {
     "url": "https://api.github.com/licenses/mit"
   }
 }''';
-        fakeHttpClient.responses.add(http.Response(responseJson, 200));
+      fakeHttpClient.responses.add(http.Response(responseJson, 200));
 
-        // When
-        await container.read(
-          _testFetchRepoDetailProvider(('octocat', 'Hello-World')).future,
-        );
+      // When
+      await container.read(
+        _testFetchRepoDetailProvider(('octocat', 'Hello-World')).future,
+      );
 
-        // Then
-        final repoDetails = container.read(repoDetailStoreProvider);
-        expect(repoDetails.length, 1);
-        final repoDetail = repoDetails.values.first;
-        expect(repoDetail.fullName, 'octocat/Hello-World');
-        expect(repoDetail.ownerName, 'octocat');
-        expect(repoDetail.starsCount, 80);
-      },
-    );
+      // Then
+      final repoDetails = container.read(repoDetailStoreProvider);
+      expect(repoDetails.length, 1);
+      final repoDetail = repoDetails.values.first;
+      expect(repoDetail.fullName, 'octocat/Hello-World');
+      expect(repoDetail.ownerName, 'octocat');
+      expect(repoDetail.starsCount, 80);
+    });
 
-    test(
-      'Given owner and repo name, when fetchRepoDetail is called, '
-      'then maps GitHub API fields to RepoDetail model correctly',
-      () async {
-        // Given
-        const responseJson = '''
+    test('Given owner and repo name, when fetchRepoDetail is called, '
+        'then maps GitHub API fields to RepoDetail model correctly', () async {
+      // Given
+      const responseJson = '''
 {
   "id": 456,
   "name": "TestRepo",
@@ -108,36 +103,33 @@ void main() {
     "url": "https://api.github.com/licenses/apache-2.0"
   }
 }''';
-        fakeHttpClient.responses.add(http.Response(responseJson, 200));
+      fakeHttpClient.responses.add(http.Response(responseJson, 200));
 
-        // When
-        await container.read(
-          _testFetchRepoDetailProvider(('testuser', 'TestRepo')).future,
-        );
+      // When
+      await container.read(
+        _testFetchRepoDetailProvider(('testuser', 'TestRepo')).future,
+      );
 
-        // Then
-        final repoDetails = container.read(repoDetailStoreProvider);
-        final repoDetail = repoDetails.values.first;
-        expect(repoDetail.id.value, '456');
-        expect(repoDetail.fullName, 'testuser/TestRepo');
-        expect(repoDetail.description, 'Test Description');
-        expect(repoDetail.ownerName, 'testuser');
-        expect(repoDetail.ownerAvatarUrl, 'https://example.com/avatar.jpg');
-        expect(repoDetail.starsCount, 100);
-        expect(repoDetail.forksCount, 25);
-        expect(repoDetail.subscribersCount, 15);
-        expect(repoDetail.language, 'Rust');
-        expect(repoDetail.licenseName, 'Apache License 2.0');
-      },
-    );
+      // Then
+      final repoDetails = container.read(repoDetailStoreProvider);
+      final repoDetail = repoDetails.values.first;
+      expect(repoDetail.id.value, '456');
+      expect(repoDetail.fullName, 'testuser/TestRepo');
+      expect(repoDetail.description, 'Test Description');
+      expect(repoDetail.ownerName, 'testuser');
+      expect(repoDetail.ownerAvatarUrl, 'https://example.com/avatar.jpg');
+      expect(repoDetail.starsCount, 100);
+      expect(repoDetail.forksCount, 25);
+      expect(repoDetail.subscribersCount, 15);
+      expect(repoDetail.language, 'Rust');
+      expect(repoDetail.licenseName, 'Apache License 2.0');
+    });
 
-    test(
-      'Given API response with null optional fields, '
-      'when fetchRepoDetail is called, '
-      'then handles null fields gracefully',
-      () async {
-        // Given
-        const responseJson = '''
+    test('Given API response with null optional fields, '
+        'when fetchRepoDetail is called, '
+        'then handles null fields gracefully', () async {
+      // Given
+      const responseJson = '''
 {
   "id": 789,
   "name": "SimpleRepo",
@@ -154,41 +146,37 @@ void main() {
   },
   "license": null
 }''';
-        fakeHttpClient.responses.add(http.Response(responseJson, 200));
+      fakeHttpClient.responses.add(http.Response(responseJson, 200));
 
-        // When
-        await container.read(
-          _testFetchRepoDetailProvider(('user', 'SimpleRepo')).future,
-        );
+      // When
+      await container.read(
+        _testFetchRepoDetailProvider(('user', 'SimpleRepo')).future,
+      );
 
-        // Then
-        final repoDetails = container.read(repoDetailStoreProvider);
-        final repoDetail = repoDetails.values.first;
-        expect(repoDetail.fullName, 'user/SimpleRepo');
-        expect(repoDetail.description, null);
-        expect(repoDetail.ownerAvatarUrl, null);
-        expect(repoDetail.language, null);
-        expect(repoDetail.licenseName, null);
-      },
-    );
+      // Then
+      final repoDetails = container.read(repoDetailStoreProvider);
+      final repoDetail = repoDetails.values.first;
+      expect(repoDetail.fullName, 'user/SimpleRepo');
+      expect(repoDetail.description, null);
+      expect(repoDetail.ownerAvatarUrl, null);
+      expect(repoDetail.language, null);
+      expect(repoDetail.licenseName, null);
+    });
 
-    test(
-      'Given previous repo details, '
-      'when fetchRepoDetail is called with different repo, '
-      'then adds the new repo detail to store',
-      () async {
-        // Given - Add initial repo detail
-        container.read(repoDetailStoreProvider.notifier).set(
-              RepoDetail(
-                id: RepoDetailId('999'),
-                fullName: 'olduser/OldRepo',
-              ),
-            );
-        var repoDetails = container.read(repoDetailStoreProvider);
-        expect(repoDetails.length, 1);
+    test('Given previous repo details, '
+        'when fetchRepoDetail is called with different repo, '
+        'then adds the new repo detail to store', () async {
+      // Given - Add initial repo detail
+      container
+          .read(repoDetailStoreProvider.notifier)
+          .set(
+            RepoDetail(id: RepoDetailId('999'), fullName: 'olduser/OldRepo'),
+          );
+      var repoDetails = container.read(repoDetailStoreProvider);
+      expect(repoDetails.length, 1);
 
-        // When - Fetch new repo detail
-        const responseJson = '''
+      // When - Fetch new repo detail
+      const responseJson = '''
 {
   "id": 100,
   "name": "NewRepo",
@@ -205,26 +193,23 @@ void main() {
   },
   "license": null
 }''';
-        fakeHttpClient.responses.add(http.Response(responseJson, 200));
-        await container.read(
-          _testFetchRepoDetailProvider(('newuser', 'NewRepo')).future,
-        );
+      fakeHttpClient.responses.add(http.Response(responseJson, 200));
+      await container.read(
+        _testFetchRepoDetailProvider(('newuser', 'NewRepo')).future,
+      );
 
-        // Then
-        repoDetails = container.read(repoDetailStoreProvider);
-        expect(repoDetails.length, 2);
-        final newRepoDetail = repoDetails[RepoDetailId('100')];
-        expect(newRepoDetail?.fullName, 'newuser/NewRepo');
-        expect(newRepoDetail?.ownerName, 'newuser');
-      },
-    );
+      // Then
+      repoDetails = container.read(repoDetailStoreProvider);
+      expect(repoDetails.length, 2);
+      final newRepoDetail = repoDetails[RepoDetailId('100')];
+      expect(newRepoDetail?.fullName, 'newuser/NewRepo');
+      expect(newRepoDetail?.ownerName, 'newuser');
+    });
 
-    test(
-      'Given successful API response, when fetchRepoDetail is called, '
-      'then API client is invoked once',
-      () async {
-        // Given
-        const responseJson = '''
+    test('Given successful API response, when fetchRepoDetail is called, '
+        'then API client is invoked once', () async {
+      // Given
+      const responseJson = '''
 {
   "id": 555,
   "name": "Repo",
@@ -238,24 +223,21 @@ void main() {
     "avatar_url": null
   }
 }''';
-        fakeHttpClient.responses.add(http.Response(responseJson, 200));
+      fakeHttpClient.responses.add(http.Response(responseJson, 200));
 
-        // When
-        await container.read(
-          _testFetchRepoDetailProvider(('user', 'Repo')).future,
-        );
+      // When
+      await container.read(
+        _testFetchRepoDetailProvider(('user', 'Repo')).future,
+      );
 
-        // Then
-        expect(fakeHttpClient.callCount, 1);
-      },
-    );
+      // Then
+      expect(fakeHttpClient.callCount, 1);
+    });
 
-    test(
-      'Given multiple fetchRepoDetail calls, '
-      'then stores all fetched repositories in store',
-      () async {
-        // Given
-        const response1Json = '''
+    test('Given multiple fetchRepoDetail calls, '
+        'then stores all fetched repositories in store', () async {
+      // Given
+      const response1Json = '''
 {
   "id": 1,
   "name": "Repo1",
@@ -269,7 +251,7 @@ void main() {
     "avatar_url": null
   }
 }''';
-        const response2Json = '''
+      const response2Json = '''
 {
   "id": 2,
   "name": "Repo2",
@@ -283,25 +265,24 @@ void main() {
     "avatar_url": null
   }
 }''';
-        fakeHttpClient.responses.add(http.Response(response1Json, 200));
-        fakeHttpClient.responses.add(http.Response(response2Json, 200));
+      fakeHttpClient.responses.add(http.Response(response1Json, 200));
+      fakeHttpClient.responses.add(http.Response(response2Json, 200));
 
-        // When
-        await container.read(
-          _testFetchRepoDetailProvider(('user1', 'Repo1')).future,
-        );
-        await container.read(
-          _testFetchRepoDetailProvider(('user2', 'Repo2')).future,
-        );
+      // When
+      await container.read(
+        _testFetchRepoDetailProvider(('user1', 'Repo1')).future,
+      );
+      await container.read(
+        _testFetchRepoDetailProvider(('user2', 'Repo2')).future,
+      );
 
-        // Then
-        final repoDetails = container.read(repoDetailStoreProvider);
-        expect(repoDetails.length, 2);
-        expect(
-          repoDetails.values.map((r) => r.fullName).toList(),
-          ['user1/Repo1', 'user2/Repo2'],
-        );
-      },
-    );
+      // Then
+      final repoDetails = container.read(repoDetailStoreProvider);
+      expect(repoDetails.length, 2);
+      expect(repoDetails.values.map((r) => r.fullName).toList(), [
+        'user1/Repo1',
+        'user2/Repo2',
+      ]);
+    });
   });
 }

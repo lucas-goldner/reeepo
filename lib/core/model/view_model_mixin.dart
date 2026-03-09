@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:reeepo/system/foundation/state_transition.dart';
+import 'package:reeepo/core/model/state_transition.dart';
 
 mixin ViewModelMixin<State> on AnyNotifier<State, State> {
   /// Execute state transition if mounted, else do nothing.

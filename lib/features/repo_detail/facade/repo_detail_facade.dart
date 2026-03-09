@@ -1,8 +1,7 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
 import 'package:reeepo/core/application/api_client_provider.dart';
-import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/request/repo_detail_api_request.dart';
+import 'package:reeepo/features/repo_detail/store/repo_detail_store.dart';
 
 class RepoDetailFacade {
   static Future<void> fetchRepoDetail({

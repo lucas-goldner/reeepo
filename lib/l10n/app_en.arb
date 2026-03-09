@@ -1,4 +1,19 @@
 {
   "searchRepositories": "Search repositories",
-  "searchHint": "Search repositories..."
+  "searchHint": "Search repositories...",
+  "favorites": "Favorites",
+  "noFavoritesYet": "No favorites yet",
+  "repository": "Repository",
+  "unknownOwner": "Unknown Owner",
+  "failedToLoadDetails": "Failed to load repository details",
+  "noDescriptionAvailable": "No description available",
+  "about": "About",
+  "repositoryStats": "Repository Stats",
+  "details": "Details",
+  "stars": "Stars",
+  "forks": "Forks",
+  "subscribers": "Subscribers",
+  "language": "Language",
+  "license": "License",
+  "notSpecified": "Not specified"
 }

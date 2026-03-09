@@ -1,9 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
+import 'package:reeepo/core/model/view_model_mixin.dart';
 import 'package:reeepo/core/model/view_phase.dart';
 import 'package:reeepo/features/favorites/facade/favorites_facade.dart';
-import 'package:reeepo/system/foundation/view_model_mixin.dart';
 
 final rootViewModelProvider = NotifierProvider<RootViewModel, RootPhase>(
   RootViewModel.new,
