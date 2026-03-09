@@ -1,0 +1,716 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Flutter Engineer Assignment: Github Repository List app</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2663069b-576c-8338-843d-01b86d770bd2" class="page sans"><header><h1 class="page-title" dir="auto">Flutter Engineer Assignment: Github Repository List app</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="b093069b-576c-8348-964d-01f73c42eb1e" class=""><strong>Overview</strong></h1></div><div style="display:contents" dir="auto"><p id="e403069b-576c-8272-8904-81a6f8aafcb7" class="">Using the GitHub REST API, please create the following iOS / Android application.</p></div><div style="display:contents" dir="auto"><h2 id="09d3069b-576c-8279-8df5-01c472f80444" class=""><strong>Technical Requirements</strong></h2></div><div style="display:contents" dir="auto"><ul id="9653069b-576c-82c5-8554-01500230784c" class="bulleted-list"><li style="list-style-type:disc">Flutter 3.35.x or higher</li></ul></div><div style="display:contents" dir="auto"><ul id="09d3069b-576c-83a8-ad9f-01282da1a75a" class="bulleted-list"><li style="list-style-type:disc">Android and iOS App</li></ul></div><div style="display:contents" dir="auto"><ul id="f423069b-576c-82b7-8499-81e176de4b4d" class="bulleted-list"><li style="list-style-type:disc">Install dependencies using: flutter pub get</li></ul></div><div style="display:contents" dir="auto"><ul id="40c3069b-576c-832c-aeba-81c930df6de4" class="bulleted-list"><li style="list-style-type:disc">Test on a physical device or emulator (Android OS 10 or higher recommended)</li></ul></div><div style="display:contents" dir="auto"><h2 id="d133069b-576c-831e-8373-011f798c2ba2" class=""><strong>Required Packages (latest stable version)</strong></h2></div><div style="display:contents" dir="auto"><ul id="5783069b-576c-8278-bf64-818902cbd933" class="bulleted-list"><li style="list-style-type:disc"><a href="https://pub.dev/packages/http">http</a></li></ul></div><div style="display:contents" dir="auto"><ul id="8e73069b-576c-8333-b700-818541ead9e4" class="bulleted-list"><li style="list-style-type:disc"><a href="https://pub.dev/packages/shared_preferences">shared_preferences</a></li></ul></div><div style="display:contents" dir="auto"><ul id="5e63069b-576c-8234-8571-812bd31ae94e" class="bulleted-list"><li style="list-style-type:disc">Please use flutter_riverpod or hooks_riverpod as needed.</li></ul></div><div style="display:contents" dir="auto"><ul id="3fc3069b-576c-830c-ab64-011bce8661de" class="bulleted-list"><li style="list-style-type:disc">Do not use other 3rd party libraries unless absolutely necessary.</li></ul></div><div style="display:contents" dir="auto"><h2 id="c7d3069b-576c-8266-89b9-81e307e62535" class=""><strong>Deliverables &amp; How to Run</strong></h2></div><div style="display:contents" dir="auto"><ul id="c873069b-576c-83f4-92a9-817e50e085da" class="bulleted-list"><li style="list-style-type:disc">Submit the entire source code by sharing the GitHub repository URL or a Zip file via email</li></ul></div><div style="display:contents" dir="auto"><ul id="4c43069b-576c-8391-8691-0127857093e5" class="bulleted-list"><li style="list-style-type:disc">In the repository&#x27;s <a href="http://README.md">README.md</a>, include instructions on how to build and run the app (e.g., flutter pub get &amp;&amp; flutter run)</li></ul></div><div style="display:contents" dir="auto"><h2 id="d213069b-576c-83b7-b527-81398a00624d" class=""><strong>GitHub REST API to Use</strong></h2></div><div style="display:contents" dir="auto"><p id="f913069b-576c-823a-9b88-01099ba7fa66" class="">(No Authorization header required)</p></div><div style="display:contents" dir="auto"><ul id="29e3069b-576c-82d5-84ed-019904f6d710" class="bulleted-list"><li style="list-style-type:disc"><a href="https://docs.github.com/en/rest/search/search?apiVersion=2022-11-28#search-repositories">Repository Search API</a></li></ul></div><div style="display:contents" dir="auto"><ul id="dfb3069b-576c-83bd-94d0-8160e23842ac" class="bulleted-list"><li style="list-style-type:disc"><a href="https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#get-a-repository%E2%80%8B">Repository Detail API</a></li></ul></div><div style="display:contents" dir="auto"><h2 id="fd13069b-576c-8378-a3cf-81478e3b36d3" class=""><strong>Screens and Features to Implement</strong></h2></div><div style="display:contents" dir="auto"><ul id="5183069b-576c-8353-8225-817141e23293" class="bulleted-list"><li style="list-style-type:disc">BottomNavigationBar (1)<div style="display:contents" dir="auto"><ul id="4f03069b-576c-82c0-a9ad-01e9e77b7555" class="bulleted-list"><li style="list-style-type:circle">search list (2)<div style="display:contents" dir="auto"><ul id="79a3069b-576c-8347-8107-01b933b691f5" class="bulleted-list"><li style="list-style-type:square">detail (3)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="4c43069b-576c-828e-a23f-813086547221" class="bulleted-list"><li style="list-style-type:circle">star list (4)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="7423069b-576c-8390-9278-01fb1e3fd4e9" class="">1. BottomNavigation</h3></div><div style="display:contents" dir="auto"><ul id="e7c3069b-576c-82af-963d-0128c512d377" class="bulleted-list"><li style="list-style-type:disc">A screen with a search tab and a star tab</li></ul></div><div style="display:contents" dir="auto"><h3 id="4903069b-576c-83c7-beac-81e3e85f2cd5" class="">2. Repository Search &amp; List Screen</h3></div><div style="display:contents" dir="auto"><ul id="72d3069b-576c-82df-9c83-81e941162297" class="bulleted-list"><li style="list-style-type:disc">Contains a search box to search for public GitHub repositories by a specified keyword</li></ul></div><div style="display:contents" dir="auto"><ul id="ffa3069b-576c-83f9-a0c9-8129c338a273" class="bulleted-list"><li style="list-style-type:disc">Displays an “Home” screen when there is no text in the search bar.</li></ul></div><div style="display:contents" dir="auto"><ul id="dcd3069b-576c-82ba-837a-016784718509" class="bulleted-list"><li style="list-style-type:disc">Displays an Empty screen when there are no search results</li></ul></div><div style="display:contents" dir="auto"><ul id="5b23069b-576c-83d4-9b90-8177ed6b8619" class="bulleted-list"><li style="list-style-type:disc">Shows a loading indicator while waiting for the API request</li></ul></div><div style="display:contents" dir="auto"><ul id="bb83069b-576c-824a-b3b7-81bfd1d3f66c" class="bulleted-list"><li style="list-style-type:disc">After retrieval, displays the following info in a list:<div style="display:contents" dir="auto"><ul id="00d3069b-576c-83a3-a125-01c8a4e38dd9" class="bulleted-list"><li style="list-style-type:circle">full_name</li></ul></div><div style="display:contents" dir="auto"><ul id="1b93069b-576c-828e-9397-8120546b1852" class="bulleted-list"><li style="list-style-type:circle">owner.avatar_url (icon image)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1553069b-576c-8234-bdd0-0181e5739ef5" class="bulleted-list"><li style="list-style-type:disc">Tapping a list item navigates to the Repository Detail screen (3)</li></ul></div><div style="display:contents" dir="auto"><ul id="d6f3069b-576c-82c0-b624-01183a1ec4b2" class="bulleted-list"><li style="list-style-type:disc">Tapping the star icon adds/removes the repository from favorites</li></ul></div><div style="display:contents" dir="auto"><ul id="0343069b-576c-83f9-8b4a-8149b1878a6c" class="bulleted-list"><li style="list-style-type:disc">For this task, <strong>do not</strong> use the GitHub API for starring. Instead, save the id, full_name, and owner.avatar_url in shared_preferences.</li></ul></div><div style="display:contents" dir="auto"><ul id="13d3069b-576c-830a-90fa-01af9d310563" class="bulleted-list"><li style="list-style-type:disc">(Bonus Point) Implement infinite scroll so that when the user reaches the end of the list, the next page is loaded</li></ul></div><div style="display:contents" dir="auto"><h3 id="aa83069b-576c-82da-b120-0144547c6e25" class="">3. Repository Detail Screen</h3></div><div style="display:contents" dir="auto"><ul id="53e3069b-576c-8281-9e4c-81797e11fb42" class="bulleted-list"><li style="list-style-type:disc">Displays full_name, owner.avatar_url, and subscribers_count</li></ul></div><div style="display:contents" dir="auto"><ul id="92f3069b-576c-834c-9fc2-81862e179ba3" class="bulleted-list"><li style="list-style-type:disc">Tapping the star icon can add/remove the repository from favorites</li></ul></div><div style="display:contents" dir="auto"><ul id="2043069b-576c-827c-b155-01b076bc487a" class="bulleted-list"><li style="list-style-type:disc">When returning to the list, the latest star status should be reflected</li></ul></div><div style="display:contents" dir="auto"><h3 id="f8e3069b-576c-82ac-83ec-815633b7db51" class="">4. Star List Screen</h3></div><div style="display:contents" dir="auto"><ul id="1ed3069b-576c-82d0-8002-01bf58688b94" class="bulleted-list"><li style="list-style-type:disc">Displays a list of favorited repositories</li></ul></div><div style="display:contents" dir="auto"><ul id="6363069b-576c-83e9-bfa2-815e967c7731" class="bulleted-list"><li style="list-style-type:disc">Tapping the star icon removes the repository from favorites</li></ul></div><div style="display:contents" dir="auto"><ul id="f163069b-576c-821b-8be6-0110bef034fc" class="bulleted-list"><li style="list-style-type:disc">Also updates the shared_preferences data accordingly</li></ul></div><div style="display:contents" dir="auto"><p id="dd23069b-576c-8357-b3a3-81e59e139830" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="3a43069b-576c-823f-882f-01293a12d7a1" class="toggle"><li><details open=""><summary>Final App Image (This is just an image, so the specific UI may vary.)</summary><div style="display:contents" dir="ltr"><figure id="a493069b-576c-8375-8f26-01ff224f2146" class="image"><a href="Flutter%20Engineer%20Assignment%20Github%20Repository%20List/top_(1).gif"><img style="width:394.9869689941406px" src="Flutter%20Engineer%20Assignment%20Github%20Repository%20List/top_(1).gif"/></a></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><h2 id="49f3069b-576c-82da-ba82-81222d09c575" class=""><strong>Additional Notes</strong></h2></div><div style="display:contents" dir="auto"><ul id="6e13069b-576c-8316-aeab-81dfd43a3ef6" class="bulleted-list"><li style="list-style-type:disc">You do not need to implement an elaborate handling for network or API errors, but please make it clear how you would handle them in a production environment (e.g., a retry button, error messages, etc.).</li></ul></div><div style="display:contents" dir="auto"><ul id="5ab3069b-576c-834d-b352-8185e406ac0b" class="bulleted-list"><li style="list-style-type:disc">The UI design can be simple, but please ensure screen transitions and features are easy to understand.</li></ul></div><div style="display:contents" dir="auto"><ul id="5cd3069b-576c-828d-88b4-015002b6ae03" class="bulleted-list"><li style="list-style-type:disc">Ensure the state of the list, details, and favorites are kept in sync.<div style="display:contents" dir="auto"><ul id="0813069b-576c-8317-b72c-814eb93cddb2" class="bulleted-list"><li style="list-style-type:circle">Starring from <strong>any screen</strong> updates all screens immediately.</li></ul></div><div style="display:contents" dir="auto"><ul id="5eb3069b-576c-827a-90ca-814d01369200" class="bulleted-list"><li style="list-style-type:circle">Favorites must persist across app restart.</li></ul></div><div style="display:contents" dir="auto"><ul id="0d33069b-576c-83ac-a41b-0147b1832c24" class="bulleted-list"><li style="list-style-type:circle">Repo list should reflect starred status:<div style="display:contents" dir="auto"><ul id="1423069b-576c-83d8-a331-815533ce3b3b" class="bulleted-list"><li style="list-style-type:square">If a repo is favorited, star icon shows “on” everywhere it appears</li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="e3b3069b-576c-823b-87e5-81218c0072ce" class="bulleted-list"><li style="list-style-type:disc">Separation of concerns. (API layer, models, state/controllers, UI)</li></ul></div><div style="display:contents" dir="auto"><ul id="2e73069b-576c-8245-848d-81ff9b6405c3" class="bulleted-list"><li style="list-style-type:disc">Include at least 1 test:<div style="display:contents" dir="auto"><ul id="4443069b-576c-83db-8e59-81da5f781e27" class="bulleted-list"><li style="list-style-type:circle">Unit test (e.g., favorites encoding/decoding or pagination reducer)</li></ul></div><div style="display:contents" dir="auto"><ul id="58e3069b-576c-825a-8334-81f5fb1cbde2" class="bulleted-list"><li style="list-style-type:circle">Widget test (empty/loading/error).<div style="display:contents" dir="auto"><ul id="3b03069b-576c-83cc-9a7f-0193c176f919" class="bulleted-list"><li style="list-style-type:square">Bonus points for creating 1 of each test. </li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="9223069b-576c-82dd-9814-8143405f0ae5" class="bulleted-list"><li style="list-style-type:disc">When submitting, please include build instructions and key implementation points in the README.</li></ul></div><div style="display:contents" dir="auto"><h2 id="3733069b-576c-8345-860d-01d4da424dff" class=""><strong>Evaluation Criteria</strong></h2></div><div style="display:contents" dir="auto"><h3 id="e1d3069b-576c-82c3-ba53-01e02e7b47c2" class=""><strong>Functionality</strong></h3></div><div style="display:contents" dir="auto"><ul id="2b23069b-576c-829f-a797-81990d729406" class="bulleted-list"><li style="list-style-type:disc">Completeness of the required features</li></ul></div><div style="display:contents" dir="auto"><ul id="64c3069b-576c-829b-969a-01052ba1ef72" class="bulleted-list"><li style="list-style-type:disc">Correct handling of edge cases</li></ul></div><div style="display:contents" dir="auto"><h3 id="6233069b-576c-8368-b715-81c303ec5fe6" class=""><strong>Code Quality</strong></h3></div><div style="display:contents" dir="auto"><ul id="f0c3069b-576c-838b-9878-0186c1321fa5" class="bulleted-list"><li style="list-style-type:disc">Readability and organization</li></ul></div><div style="display:contents" dir="auto"><ul id="5143069b-576c-8271-9e1f-01e68d6ec93e" class="bulleted-list"><li style="list-style-type:disc">Use of appropriate design patterns and structures</li></ul></div><div style="display:contents" dir="auto"><h3 id="1223069b-576c-8280-9db3-81b1602174d9" class=""><strong>Documentation</strong></h3></div><div style="display:contents" dir="auto"><ul id="c5b3069b-576c-831c-9d3d-819c50c996b6" class="bulleted-list"><li style="list-style-type:disc">Clarity and completeness of the README and API documentation</li></ul></div><div style="display:contents" dir="auto"><p id="3c43069b-576c-8366-892b-01584a0aa42d" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="13f3069b-576c-8226-97f0-81d6f3bef361" class="">Submission Instructions</h2></div><div style="display:contents" dir="auto"><ul id="1423069b-576c-835f-a534-0172fe01e140" class="bulleted-list"><li style="list-style-type:disc"><strong>Timeline</strong><div style="display:contents" dir="auto"><ul id="05a3069b-576c-821a-ab9d-81191dcfef57" class="bulleted-list"><li style="list-style-type:circle">Complete the assignment within <strong>one week</strong> from receipt</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="d023069b-576c-82e3-921c-81aca5f867f6" class="bulleted-list"><li style="list-style-type:disc"><strong>Submission</strong><div style="display:contents" dir="auto"><ul id="1583069b-576c-82ec-87ed-011e3cb39ad3" class="bulleted-list"><li style="list-style-type:circle">Email the zip file of the code or a link to download it to <a href="mailto:yasuda@mantra.co.jp">yasuda@mantra.co.jp</a> (Add CC to hiring@mantra.co.jp, konishi@mantra.co.jp)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="bc43069b-576c-8308-a0ed-01b06a4f5aab" class="">Questions?</h2></div><div style="display:contents" dir="auto"><p id="cc83069b-576c-838d-bd74-01f69515f031" class="">If you have any questions or need clarifications, please reach out to <a href="mailto:yasuda@mantra.co.jp">yasuda@mantra.co.jp</a> .</p></div><div style="display:contents" dir="auto"><p id="5103069b-576c-8304-b6d4-8113798e6920" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
