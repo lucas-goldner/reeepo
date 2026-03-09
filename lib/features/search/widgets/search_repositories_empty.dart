@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reeepo/core/constants.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 
@@ -8,6 +9,7 @@ class SearchRepositoriesEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
+      key: const Key(WidgetKeys.emptyScreen),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

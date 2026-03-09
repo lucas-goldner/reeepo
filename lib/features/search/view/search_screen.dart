@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'package:reeepo/core/constants.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/store/repositories_store.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
@@ -73,6 +74,23 @@ class SearchScreen extends HookConsumerWidget {
 
             if (repositories.isEmpty && searchPhase.isFetching)
               const SearchRepositoriesShimmer()
+            else if (repositories.isEmpty && searchbarController.text.isEmpty)
+              SliverFillRemaining(
+                child: Center(
+                  key: const Key(WidgetKeys.homeScreen),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.search, size: Sizes.size64, color: Colors.grey[400]),
+                      Spacings.vBox16,
+                      Text(
+                        context.l10n.searchRepositories,
+                        style: context.textTheme.headlineSmall,
+                      ),
+                    ],
+                  ),
+                ),
+              )
             else if (repositories.isEmpty)
               const SliverFillRemaining(child: SearchRepositoriesEmpty())
             else

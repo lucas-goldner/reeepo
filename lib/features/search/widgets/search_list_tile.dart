@@ -9,8 +9,9 @@ sealed class SearchListTile extends StatelessWidget {
   factory SearchListTile({
     required Repository repository,
     VoidCallback? onTap,
+    Key? key,
   }) {
-    return _SearchListTileDefault(repository: repository, onTap: onTap);
+    return _SearchListTileDefault(repository: repository, onTap: onTap, key: key);
   }
   const SearchListTile._({required super.key});
 
@@ -20,8 +21,11 @@ sealed class SearchListTile extends StatelessWidget {
 }
 
 class _SearchListTileDefault extends SearchListTile {
-  const _SearchListTileDefault({required this.repository, this.onTap})
-    : super._(key: null);
+  const _SearchListTileDefault({
+    required this.repository,
+    this.onTap,
+    super.key,
+  }) : super._();
 
   final Repository repository;
   final VoidCallback? onTap;

@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:reeepo/core/constants.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 
@@ -81,6 +82,7 @@ class _CustomBottomBar extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(bottom: Sizes.size40),
         child: Container(
+          key: const Key(WidgetKeys.bottomNavBar),
           width: 140,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Sizes.size40),
@@ -139,11 +141,13 @@ class _CustomBottomBar extends StatelessWidget {
                         Row(
                           children: [
                             _BottomBarItem(
+                              key: const Key(WidgetKeys.searchTab),
                               icon: Icons.search_outlined,
                               isVisible: currentIndex != 0,
                               onTap: () => onTap(0),
                             ),
                             _BottomBarItem(
+                              key: const Key(WidgetKeys.starTab),
                               icon: Icons.favorite_outline,
                               isVisible: currentIndex != 1,
                               onTap: () => onTap(1),
@@ -280,6 +284,7 @@ class _BottomBarItem extends StatelessWidget {
     required this.icon,
     required this.onTap,
     required this.isVisible,
+    super.key,
   });
 
   final IconData icon;

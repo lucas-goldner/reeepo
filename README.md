@@ -16,6 +16,12 @@ For prod environment
 $ flutter run --flavor prod
 ```
 
+For running E2E tests
+
+```bash
+$ patrol test -t patrol_test/ --flavor dev
+```
+
 ## API Client
 
 The app uses a custom HTTP client implementation (`ApiClient`) built with the `http` package. The implementation is located in `lib/core/http/` and includes:
