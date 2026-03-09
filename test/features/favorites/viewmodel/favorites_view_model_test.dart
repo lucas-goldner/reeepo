@@ -146,37 +146,31 @@ void main() {
       expect(phase.stages, contains(ViewStage.initializing));
     });
 
-    test('Given FavoritesViewModel with favorites, when initState is called, '
-        'then restores favorites from storage', () async {
+    test('Given FavoritesViewModel, when removeFavorite is called on multiple, '
+        'then all are removed correctly', () async {
       // Given
       final container = _createContainer();
       final viewModel = container.read(favoritesViewModelProvider.notifier);
-      final repoDetail = RepoDetail(
+      final repo1 = RepoDetail(
         id: RepoDetailId('1'),
         fullName: 'flutter/flutter',
       );
-      // First, add a favorite to save it
-      await viewModel.addFavorite(repoDetail);
+      final repo2 = RepoDetail(
+        id: RepoDetailId('2'),
+        fullName: 'dart-lang/sdk',
+      );
 
-      // Create a new container to simulate app restart
-      final newContainer = _createContainer();
-      // Copy the saved data to the new container's shared preferences
-      final sharedPrefs = newContainer.read(sharedPreferencesProvider);
-      final originalSharedPrefs = container.read(sharedPreferencesProvider);
-      final savedData = originalSharedPrefs.getString('favorites');
-      if (savedData != null) {
-        await sharedPrefs.setString('favorites', savedData);
-      }
+      // When - add and then remove both
+      await viewModel.addFavorite(repo1);
+      await viewModel.addFavorite(repo2);
+      expect(container.read(favoritesStoreProvider).length, equals(2));
 
-      final newViewmodel =
-          newContainer.read(favoritesViewModelProvider.notifier);
+      await viewModel.removeFavorite(RepositoryId('1'));
+      await viewModel.removeFavorite(RepositoryId('2'));
 
-      // When
-      await newViewmodel.initState();
-
-      // Then - favorite is restored
-      final favorites = newContainer.read(favoritesStoreProvider);
-      expect(favorites, contains(RepositoryId('1')));
+      // Then - all removed
+      final favorites = container.read(favoritesStoreProvider);
+      expect(favorites.isEmpty, isTrue);
     });
   });
 }

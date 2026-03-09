@@ -6,6 +6,8 @@ import 'package:reeepo/core/application/shared_preferences_provider.dart';
 import 'package:reeepo/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/fake/fake_shared_preferences.dart';
+
 class WidgetTestHelper {
   static void _initializeTestEnvironment() {
     SharedPreferences.setMockInitialValues({});
@@ -18,8 +20,9 @@ class WidgetTestHelper {
   }) {
     _initializeTestEnvironment();
 
+    final mockPrefs = prefs ?? FakeSharedPreferences();
     final overrides = <dynamic>[
-      if (prefs != null) sharedPreferencesProvider.overrideWithValue(prefs),
+      sharedPreferencesProvider.overrideWithValue(mockPrefs),
     ];
 
     return ProviderScope(
