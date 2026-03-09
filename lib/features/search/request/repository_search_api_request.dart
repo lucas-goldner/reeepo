@@ -43,7 +43,11 @@ class RepositorySearchAPIRequest extends ApiRequest<List<Repository>> {
   @override
   List<Repository> parse(http.Response response) {
     final json = jsonDecode(response.body) as Map<String, dynamic>;
-    final items = json['items'] as List<dynamic>;
+    final items = json['items'] as List<dynamic>?;
+
+    if (items == null) {
+      return [];
+    }
 
     return items
         .cast<Map<String, dynamic>>()

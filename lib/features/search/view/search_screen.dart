@@ -30,8 +30,10 @@ class SearchScreen extends HookConsumerWidget {
     // Create persistent text controller for searchbar
     final searchbarController = useTextEditingController();
 
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
+
     final debouncer = useDebouncer<String>(
-      duration: const Duration(milliseconds: 500),
+      duration: const Duration(seconds: 1),
       callback: (query) {
         if (query.isNotEmpty) {
           searchViewmodel.search(query: query);
@@ -85,6 +87,7 @@ class SearchScreen extends HookConsumerWidget {
               ),
 
             if (searchPhase.isPaging) const SearchRepositoriesShimmer(),
+            SliverToBoxAdapter(child: SizedBox(height: bottomPadding)),
           ],
         ),
       ),

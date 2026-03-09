@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 
-class Searchbar extends StatefulWidget {
+class Searchbar extends HookWidget {
   const Searchbar({
-    required this.hintText, super.key,
+    required this.hintText,
+    super.key,
     this.onChanged,
     this.controller,
   });
@@ -14,42 +16,25 @@ class Searchbar extends StatefulWidget {
   final TextEditingController? controller;
 
   @override
-  State<Searchbar> createState() => _SearchbarState();
-}
-
-class _SearchbarState extends State<Searchbar> {
-  late TextEditingController _controller;
-  bool _hasText = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = widget.controller ?? TextEditingController();
-    _controller.addListener(_onTextChanged);
-  }
-
-  @override
-  void dispose() {
-    if (widget.controller == null) {
-      _controller.dispose();
-    }
-    super.dispose();
-  }
-
-  void _onTextChanged() {
-    setState(() {
-      _hasText = _controller.text.isNotEmpty;
-    });
-    widget.onChanged?.call(_controller.text);
-  }
-
-  void _clearText() {
-    _controller.clear();
-    widget.onChanged?.call('');
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final hasText = useState(false);
+    final textController = controller ?? useTextEditingController();
+
+    useEffect(() {
+      void onTextChanged() {
+        hasText.value = textController.text.isNotEmpty;
+        onChanged?.call(textController.text);
+      }
+
+      textController.addListener(onTextChanged);
+      return () => textController.removeListener(onTextChanged);
+    }, [textController, onChanged]);
+
+    void clearText() {
+      textController.clear();
+      onChanged?.call('');
+    }
+
     return Container(
       height: Sizes.size48,
       decoration: BoxDecoration(
@@ -74,12 +59,12 @@ class _SearchbarState extends State<Searchbar> {
           Spacings.hBox12,
           Expanded(
             child: TextField(
-              controller: _controller,
+              controller: textController,
               style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.onSurface,
               ),
               decoration: InputDecoration(
-                hintText: widget.hintText,
+                hintText: hintText,
                 hintStyle: context.textTheme.bodyMedium.copyWith(
                   color: context.colorScheme.secondary,
                 ),
@@ -90,9 +75,9 @@ class _SearchbarState extends State<Searchbar> {
               ),
             ),
           ),
-          if (_hasText)
+          if (hasText.value)
             GestureDetector(
-              onTap: _clearText,
+              onTap: clearText,
               child: Padding(
                 padding: const EdgeInsets.only(right: Sizes.size16),
                 child: Icon(
