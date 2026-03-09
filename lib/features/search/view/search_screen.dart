@@ -54,20 +54,20 @@ class SearchScreen extends HookConsumerWidget {
           slivers: [
             SliverAppBar(
               floating: true,
-              snap: true,
-              expandedHeight: 60,
-              collapsedHeight: 60,
-              backgroundColor: Colors.transparent,
-              flexibleSpace: FlexibleSpaceBar(
-                titlePadding: const EdgeInsets.symmetric(
-                  horizontal: Sizes.size16,
-                ),
-                title: Searchbar(
+              toolbarHeight: 60,
+              backgroundColor: context.colorScheme.primary,
+              title: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Sizes.size16),
+                child: Searchbar(
                   hintText: context.l10n.searchHint,
                   onChanged: debouncer.call,
+                  onSubmitted: (query) {
+                    if (query.isNotEmpty) {
+                      searchViewmodel.search(query: query);
+                    }
+                  },
                   controller: searchbarController,
                 ),
-                centerTitle: false,
               ),
             ),
 

@@ -8,11 +8,13 @@ class Searchbar extends HookWidget {
     required this.hintText,
     super.key,
     this.onChanged,
+    this.onSubmitted,
     this.controller,
   });
 
   final String hintText;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final TextEditingController? controller;
 
   @override
@@ -60,6 +62,7 @@ class Searchbar extends HookWidget {
           Expanded(
             child: TextField(
               controller: textController,
+              onSubmitted: onSubmitted,
               style: context.textTheme.bodyMedium.copyWith(
                 color: context.colorScheme.onSurface,
               ),
