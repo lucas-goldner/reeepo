@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:reeepo/core/model/repository.dart';
 import 'package:reeepo/core/store/favorites_store.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
+import 'package:reeepo/features/favorites/viewmodel/favorites_view_model.dart';
 import 'package:reeepo/features/favorites/widgets/favorites_empty.dart';
 import 'package:reeepo/features/favorites/widgets/favorites_list.dart';
 import 'package:reeepo/features/repo_detail/view/repo_detail_screen.dart';
@@ -17,6 +21,13 @@ class FavoritesScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final favorites = ref.watch(favoritesStoreProvider).values.toList();
 
+    useEffect(() {
+      scheduleMicrotask(() {
+        ref.read(favoritesViewModelProvider.notifier).initState();
+      });
+      return null;
+    }, []);
+
     return GradientBox(
       child: CustomScrollView(
         controller: scrollController,
@@ -28,9 +39,7 @@ class FavoritesScreen extends HookConsumerWidget {
             backgroundColor: Colors.transparent,
           ),
           switch (favorites.isEmpty) {
-            true => const SliverFillRemaining(
-              child: FavoritesEmpty(),
-            ),
+            true => const SliverFillRemaining(child: FavoritesEmpty()),
             false => FavoritesList(
               favorites: favorites,
               onRepositoryTap: (repoDetail) {
@@ -40,9 +49,9 @@ class FavoritesScreen extends HookConsumerWidget {
                 );
               },
               onFavoriteTap: (repoDetail) {
-                ref.read(favoritesStoreProvider.notifier).delete(
-                  RepositoryId(repoDetail.id.value),
-                );
+                ref
+                    .read(favoritesViewModelProvider.notifier)
+                    .removeFavorite(RepositoryId(repoDetail.id.value));
               },
             ),
           },
