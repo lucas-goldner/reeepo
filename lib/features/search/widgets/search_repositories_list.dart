@@ -15,13 +15,26 @@ class SearchRepositoriesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverList(
-      delegate: SliverChildBuilderDelegate((context, index) {
-        final repository = repositories[index];
-        return SearchListTile(
-          repository: repository,
-          onTap: () => onRepositoryTap?.call(repository),
-        );
-      }, childCount: repositories.length),
+      delegate: SliverChildBuilderDelegate(
+        (context, index) {
+          final repository = repositories[index];
+          return KeyedSubtree(
+            key: ValueKey(repository.id),
+            child: SearchListTile(
+              repository: repository,
+              onTap: () => onRepositoryTap?.call(repository),
+            ),
+          );
+        },
+        childCount: repositories.length,
+        findChildIndexCallback: (key) {
+          if (key is ValueKey<dynamic>) {
+            final targetId = key.value;
+            return repositories.indexWhere((repo) => repo.id == targetId);
+          }
+          return null;
+        },
+      ),
     );
   }
 }
