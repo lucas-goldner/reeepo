@@ -6,11 +6,13 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:reeepo/core/extensions/ctx_ex.dart';
 import 'package:reeepo/core/model/repository.dart';
+import 'package:reeepo/core/store/favorites_store.dart';
 import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/core/store/repositories_store.dart';
 import 'package:reeepo/core/widgets/dimensions.dart';
 import 'package:reeepo/core/widgets/gradient_box.dart';
 import 'package:reeepo/core/widgets/shimmer_box.dart';
+import 'package:reeepo/features/favorites/viewmodel/favorites_view_model.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 import 'package:reeepo/features/repo_detail/viewmodel/repo_detail_view_model.dart';
 import 'package:reeepo/features/repo_detail/widgets/detail_item.dart';
@@ -20,11 +22,16 @@ import 'package:reeepo/features/repo_detail/widgets/stat_card.dart';
 part 'repo_detail_screen.shimmer.dart';
 
 class RepoDetailScreen extends HookConsumerWidget {
-  const RepoDetailScreen({required this.repoDetailId, super.key});
+  const RepoDetailScreen({
+    required this.repoDetailId,
+    this.onFavoriteDelete,
+    super.key,
+  });
 
   static const routeName = '/detail';
 
   final String repoDetailId;
+  final VoidCallback? onFavoriteDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,6 +39,8 @@ class RepoDetailScreen extends HookConsumerWidget {
     final repoDetails = ref.watch(
       repoDetailProvider(RepoDetailId(repoDetailId)),
     );
+    final favorites = ref.watch(favoritesStoreProvider);
+    final isFavorited = favorites.containsKey(RepositoryId(repoDetailId));
 
     useEffect(() {
       scheduleMicrotask(() {
@@ -75,7 +84,6 @@ class RepoDetailScreen extends HookConsumerWidget {
                   // Full Name
                   Expanded(
                     child: loading
-                        // ignore: dead_code
                         ? const ShimmerBox(
                             height: Sizes.size20,
                             borderRadius: Sizes.size8,
@@ -90,16 +98,30 @@ class RepoDetailScreen extends HookConsumerWidget {
                           ),
                   ),
                   // Favorite button
-                  Container(
-                    padding: const EdgeInsets.all(Sizes.size8),
-                    decoration: BoxDecoration(
-                      color: context.colorScheme.primary,
-                      borderRadius: BorderRadius.circular(Sizes.size8),
-                    ),
-                    child: const Icon(
-                      Icons.star_outline,
-                      color: Colors.white,
-                      size: Sizes.size20,
+                  GestureDetector(
+                    onTap: () {
+                      if (isFavorited && repoDetails != null) {
+                        ref
+                            .read(favoritesViewModelProvider.notifier)
+                            .removeFavorite(RepositoryId(repoDetailId));
+                        onFavoriteDelete?.call();
+                      } else if (repoDetails != null) {
+                        ref
+                            .read(favoritesViewModelProvider.notifier)
+                            .addFavorite(repoDetails);
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(Sizes.size8),
+                      decoration: BoxDecoration(
+                        color: context.colorScheme.primary,
+                        borderRadius: BorderRadius.circular(Sizes.size8),
+                      ),
+                      child: Icon(
+                        isFavorited ? Icons.star : Icons.star_outline,
+                        color: Colors.white,
+                        size: Sizes.size20,
+                      ),
                     ),
                   ),
                 ],
@@ -116,7 +138,6 @@ class RepoDetailScreen extends HookConsumerWidget {
                   vertical: Sizes.size24,
                 ),
                 child: loading
-                    // ignore: dead_code
                     ? const _RepoDetailShimmer()
                     : repoDetails == null
                     ? Center(

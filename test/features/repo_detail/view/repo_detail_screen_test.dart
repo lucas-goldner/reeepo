@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:reeepo/core/model/repository.dart';
+import 'package:reeepo/core/store/favorites_store.dart';
 import 'package:reeepo/core/store/repo_detail_store.dart';
 import 'package:reeepo/features/repo_detail/model/repo_detail.dart';
 import 'package:reeepo/features/repo_detail/view/repo_detail_screen.dart';
@@ -18,6 +20,17 @@ class _MockRepoDetailStore extends RepoDetailStore {
   @override
   Map<RepoDetailId, RepoDetail> build() {
     return {mockRepoDetail.id: mockRepoDetail};
+  }
+}
+
+class _MockFavoritesStore extends FavoritesStore {
+  _MockFavoritesStore(this.initialFavorites);
+
+  final Map<RepositoryId, RepoDetail> initialFavorites;
+
+  @override
+  Map<RepositoryId, RepoDetail> build() {
+    return initialFavorites;
   }
 }
 
@@ -278,6 +291,100 @@ void main() {
 
       // Then
       expect(find.byType(RepoAvatar), findsOneWidget);
+    });
+
+    testWidgets('RepoDetailScreen displays filled star when favorited', (
+      WidgetTester tester,
+    ) async {
+      // Given
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
+        fullName: 'flutter/flutter',
+        description: 'Flutter framework',
+        starsCount: 165000,
+        forksCount: 27000,
+        subscribersCount: 3200,
+        language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
+      );
+
+      // When
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+            favoritesStoreProvider.overrideWith(
+              () => _MockFavoritesStore(
+                {RepositoryId(mockRepoDetail.id.value): mockRepoDetail},
+              ),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Then - should have filled star (from both stats section and favorite
+      // button in header)
+      expect(find.byIcon(Icons.star), findsWidgets);
+      expect(find.byIcon(Icons.star_outline), findsNothing);
+    });
+
+    testWidgets('RepoDetailScreen displays outline star when not favorited', (
+      WidgetTester tester,
+    ) async {
+      // Given
+      final mockRepoDetail = RepoDetail(
+        id: RepoDetailId('1296269'),
+        fullName: 'flutter/flutter',
+        description: 'Flutter framework',
+        starsCount: 165000,
+        forksCount: 27000,
+        subscribersCount: 3200,
+        language: 'Dart',
+        repositoryUrl: 'https://github.com/flutter/flutter',
+        ownerName: 'Flutter Team',
+        ownerAvatarUrl: 'https://github.com/images/error/flutter.gif',
+        licenseName: 'BSD 3-Clause',
+        licenseUrl: 'https://api.github.com/licenses/bsd-3-clause',
+      );
+
+      // When
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            repoDetailStoreProvider.overrideWith(
+              () => _MockRepoDetailStore(mockRepoDetail),
+            ),
+            favoritesStoreProvider.overrideWith(
+              () => _MockFavoritesStore({}),
+            ),
+          ],
+          child: WidgetTestHelper.buildTestApp(
+            child: const MaterialApp(
+              home: RepoDetailScreen(repoDetailId: '1296269'),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Then - should have outline star only in favorite button, filled star
+      // from stats section
+      expect(find.byIcon(Icons.star_outline), findsOneWidget);
+      expect(find.byIcon(Icons.star), findsOneWidget);
     });
   });
 }
